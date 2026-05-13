@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regina – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Long+Cang&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fff;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    /* ── Root frame (9741 × 5878 px, matches Figma canvas) ── */
+    .frame {
+      position: relative;
+      width: 9741px;
+      height: 5878px;
+      background: #ffffff;
+      overflow: hidden;
+      transform-origin: top left;
+    }
+
+    /* ── Full-canvas baroque background ── */
+    .bg {
+      position: absolute;
+      width: 9741px;
+      height: 5879px;
+      left: 0;
+      top: 0;
+      background: url('底图-无阴影.png') center / cover no-repeat;
+    }
+
+    /* ════════════════════════════════════════════
+       LEFT COLUMN – AS DESIGNER
+    ════════════════════════════════════════════ */
+
+    /* Darkening overlays over left portfolio squares */
+    .rect-48008 {
+      position: absolute;
+      width: 1437px;
+      height: 1437px;
+      left: 2116px;
+      top: 2324px;
+      background: rgba(0, 0, 0, 0.2);
+      background-blend-mode: darken;
+    }
+
+    .rect-48009 {
+      position: absolute;
+      width: 1437px;
+      height: 1437px;
+      left: 500px;
+      top: 3918px;
+      background: rgba(0, 0, 0, 0.2);
+      background-blend-mode: darken;
+    }
+
+    /* Designer photo card – container */
+    .designer-photo {
+      position: absolute;
+      width: 2431.4px;
+      height: 1374.07px;
+      left: 1121.6px;
+      top: 687px;
+      border: 3px solid #000000;
+      border-radius: 89.2737px;
+      overflow: hidden;
+    }
+
+    .designer-static,
+    .designer-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .designer-video {
+      display: none;
+    }
+
+    /* Corner cream accent – hides border corner behind sidebar */
+    .designer-photo-corner {
+      position: absolute;
+      width: 236.96px;
+      height: 121.05px;
+      left: 1168.82px;
+      top: 714.47px;
+      background: #fdfbf7;
+    }
+
+    /* Sidebar outer white backing */
+    .designer-sidebar-bg {
+      position: absolute;
+      width: 570px;
+      height: 1381px;
+      left: 500px;
+      top: 684px;
+      background: #ffffff;
+      border: 3px solid #000000;
+    }
+
+    /* Sidebar inner (notebook page feel) */
+    .designer-sidebar {
+      position: absolute;
+      width: 564px;
+      height: 1375px;
+      left: 503px;
+      top: 687px;
+      background: #fdfbf9;
+      border: 3px solid #000000;
+      border-radius: 51.5127px;
+    }
+
+    /* Binding hole */
+    .designer-hole {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      left: 529px;
+      top: 712px;
+      background: #d9d9d9;
+      border: 3px solid #000000;
+      border-radius: 50%;
+    }
+
+    /* "AS DESIGNER" rotated label */
+    .designer-label {
+      position: absolute;
+      width: 688px;
+      height: 400px;
+      left: 561px;
+      top: 836px;
+      font-family: 'Long Cang', cursive;
+      font-weight: 400;
+      font-size: 200px;
+      line-height: 200px;
+      text-transform: uppercase;
+      color: #000000;
+      transform: rotate(90deg);
+      transform-origin: top left;
+      white-space: nowrap;
+    }
+
+    /* Small portrait thumbnail in sidebar */
+    .designer-small-img {
+      position: absolute;
+      width: 140px;
+      height: 151px;
+      left: 546px;
+      top: 1887px;
+      background: url('人物-备用.png') center / cover no-repeat;
+      background-blend-mode: darken;
+    }
+
+    /* ── Flip cards (项目 1–4) ── */
+    .flip-card {
+      position: absolute;
+      perspective: 3000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    /* transform controlled entirely by JS */
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .flip-card-front {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+      background: #111111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 50px;
+    }
+    .fc-back-title {
+      font-family: 'PingFang HK', 'PingFang SC', 'Heiti TC', sans-serif;
+      font-weight: 600;
+      font-size: 140px;
+      color: #ffffff;
+      letter-spacing: 12px;
+    }
+    .fc-back-bar {
+      width: 300px;
+      height: 6px;
+      background: #FFCE6D;
+      border-radius: 3px;
+    }
+    /* Per-card position / size */
+    .fc-p1 { left: 500px;  top: 2310px; width: 1464px; height: 1451px; }
+    .fc-p2 { left: 2116px; top: 3900px; width: 1437px; height: 1439px; }
+    .fc-p3 { left: 6273px; top: 2139px; width: 1425px; height: 1437px; }
+    .fc-p4 { left: 7890px; top: 545px;  width: 1437px; height: 1436px; }
+    /* Front face images */
+    .fc-p1 .flip-card-front { background-image: url('项目1 .png'); border: 1px solid #ffaa00; }
+    .fc-p2 .flip-card-front { background-image: url('项目2.png'); }
+    .fc-p3 .flip-card-front { background-image: url('项目3.png'); }
+    .fc-p4 .flip-card-front { background-image: url('项目4.png'); background-size: 100% 100%; }
+
+    /* ── Skill tag groups (Group 26 & 27) ── */
+    .tag-bar {
+      position: absolute;
+      width: 937px;
+      height: 176px;
+      background: #000000;
+    }
+    .tag-text {
+      position: absolute;
+      height: 98px;
+      width: 584px;
+      font-family: 'PingFang HK', 'PingFang SC', 'Heiti TC', sans-serif;
+      font-weight: 600;
+      font-size: 70px;
+      line-height: 98px;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    /* 4-pointed star shape */
+    .tag-star {
+      position: absolute;
+      background: #FFCE6D;
+      clip-path: polygon(50% 0%, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0% 50%, 46% 46%);
+    }
+
+    /* Group 26 – left tag "设计 · 艺术 · 运营" */
+    .g26-bar  { left: 2668px; top: 1939px; }
+    .g26-sl   { width: 176px; height: 176px; left: 2580px; top: 1939px; }
+    .g26-sr   { width: 176px; height: 176px; left: 3530px; top: 1939px; }
+    .g26-text { left: 2859px; top: 1978px; }
+    .g26-ssl  { width: 54px;  height: 54px;  left: 2775px; top: 2000px; }
+    .g26-ssr  { width: 54px;  height: 54px;  left: 3473px; top: 2000px; }
+
+    /* Group 27 – right tag "产品 · 开发 · 建模" */
+    .g27-bar  { left: 6843px; top: 3785px; }
+    .g27-sl   { width: 176px; height: 176px; left: 6755px; top: 3785px; }
+    .g27-sr   { width: 176px; height: 176px; left: 7705px; top: 3785px; }
+    .g27-text { left: 7034px; top: 3824px; }
+    .g27-ssl  { width: 54px;  height: 54px;  left: 6950px; top: 3846px; }
+    .g27-ssr  { width: 54px;  height: 54px;  left: 7648px; top: 3846px; }
+
+    /* Bottom-left jewelry design work (8.png) */
+    /* .img-8 position/size migrated to .fc-p2 flip card */
+
+    /* ════════════════════════════════════════════
+       CENTRE – PORTRAIT + "REGINA" NAME
+    ════════════════════════════════════════════ */
+
+    /* Black bar at the base of the arch portrait (Rectangle 48020) */
+    .rect-48020 {
+      position: absolute;
+      width: 1829px;
+      height: 200px;
+      left: 0px;
+      top: 2191px;
+      background: #000000;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Frame 113480 – arch container, clips both img and video */
+    .frame-113480 {
+      box-sizing: border-box;
+      position: absolute;
+      width: 1829px;
+      height: 2391px;
+      left: 3956px;
+      top: 1450px;
+      border: 60px solid #000000;
+      border-radius: 3000px 3000px 0 0;
+      overflow: hidden;
+    }
+
+    /* Cycle video + hover video – underneath the static curtain */
+    .portrait-video,
+    .portrait-hover-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Static portrait */
+    .portrait-static {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 1;
+    }
+
+    /* Videos hidden by default via JS (display toggled) */
+
+    /* Name – bottom layer: blurred yellow glow text */
+    .name-glow-text {
+      position: absolute;
+      width: 1821px;
+      height: 801px;
+      left: 3951.94px;
+      top: 3925.22px;
+      font-family: 'La Belle Aurore', cursive;
+      font-weight: 400;
+      font-size: 432.304px;
+      line-height: 801px;
+      text-transform: uppercase;
+      color: #FFF87A;
+      filter: blur(50px);
+      pointer-events: none;
+    }
+
+    /* Name – top layer: crisp white text */
+    .name-text {
+      position: absolute;
+      width: 1821px;
+      height: 801px;
+      left: 3951.94px;
+      top: 3925.22px;
+      font-family: 'La Belle Aurore', cursive;
+      font-weight: 400;
+      font-size: 432.304px;
+      line-height: 801px;
+      text-transform: uppercase;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    /* ════════════════════════════════════════════
+       RIGHT COLUMN – AS AI-PM
+    ════════════════════════════════════════════ */
+
+    /* Darkening overlays over right portfolio squares */
+    .rect-48012 {
+      position: absolute;
+      width: 1437px;
+      height: 1437px;
+      left: 6273px;
+      top: 545px;
+      background: rgba(0, 0, 0, 0.2);
+      background-blend-mode: darken;
+    }
+
+    .rect-48014 {
+      position: absolute;
+      width: 1437px;
+      height: 1437px;
+      left: 6273px;
+      top: 2138px;
+      background: #d9d9d9;
+    }
+
+    .rect-48013 {
+      position: absolute;
+      width: 1437px;
+      height: 1437px;
+      left: 7889px;
+      top: 2139px;
+      background: rgba(0, 0, 0, 0.2);
+      background-blend-mode: darken;
+    }
+
+    /* Dionysus product frame (Frame 113479.png) */
+    /* .frame-113479 position/size migrated to .fc-p3 flip card */
+
+    /* AI-PM photo card – container clips img + video */
+    .aipm-photo {
+      position: absolute;
+      width: 2431.4px;
+      height: 1374.07px;
+      left: 6894.6px;
+      top: 3844px;
+      border: 3px solid #000000;
+      border-radius: 89.2737px;
+      overflow: hidden;
+    }
+
+    .aipm-static,
+    .aipm-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.4s ease;
+    }
+
+    .aipm-video {
+      opacity: 0;
+    }
+
+    /* AI-PM sidebar outer white backing */
+    .aipm-sidebar-bg {
+      position: absolute;
+      width: 570px;
+      height: 1381px;
+      left: 6273px;
+      top: 3841px;
+      background: #ffffff;
+      border: 3px solid #000000;
+    }
+
+    /* AI-PM sidebar inner */
+    .aipm-sidebar {
+      position: absolute;
+      width: 564px;
+      height: 1375px;
+      left: 6276px;
+      top: 3844px;
+      background: #fdfbf9;
+      border: 3px solid #000000;
+      border-radius: 51.5127px;
+    }
+
+    /* Binding hole */
+    .aipm-hole {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      left: 6302px;
+      top: 3869px;
+      background: #d9d9d9;
+      border: 3px solid #000000;
+      border-radius: 50%;
+    }
+
+    /* "AS AI-PM" rotated label */
+    .aipm-label {
+      position: absolute;
+      width: 532px;
+      height: 400px;
+      left: 6334px;
+      top: 3993px;
+      font-family: 'Long Cang', cursive;
+      font-weight: 400;
+      font-size: 200px;
+      line-height: 200px;
+      text-transform: uppercase;
+      color: #000000;
+      transform: rotate(90deg);
+      transform-origin: top left;
+      white-space: nowrap;
+    }
+
+    /* ════════════════════════════════════════════
+       TOP-RIGHT – FRAME 113481 1
+    ════════════════════════════════════════════ */
+
+    /* Frame 113481 1 – simple image replacing the old complex group */
+    /* .frame-113481-img position/size migrated to .fc-p4 flip card */
+  </style>
+</head>
+<body>
+  <div class="frame">
+
+    <!-- Background (2.png) -->
+    <div class="bg"></div>
+
+    <!-- ═══ LEFT: AS DESIGNER ═══ -->
+    <div class="rect-48008"></div>
+    <div class="rect-48009"></div>
+    <div class="designer-photo">
+      <img class="designer-static" src="艺术设计.png" alt="">
+      <video class="designer-video" muted playsinline preload="auto" loop>
+        <source src="视频/左上角.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="designer-photo-corner"></div>
+    <div class="designer-sidebar-bg"></div>
+    <div class="designer-sidebar"></div>
+    <div class="designer-hole"></div>
+    <span class="designer-label">As Designer</span>
+    <div class="designer-small-img"></div>
+    <!-- 项目 1 flip card -->
+    <div class="flip-card fc-p1">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"></div>
+        <div class="flip-card-back">
+          <div class="fc-back-bar"></div>
+          <span class="fc-back-title">项目 1</span>
+          <div class="fc-back-bar"></div>
+        </div>
+      </div>
+    </div>
+    <!-- 项目 2 flip card -->
+    <div class="flip-card fc-p2">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"></div>
+        <div class="flip-card-back">
+          <div class="fc-back-bar"></div>
+          <span class="fc-back-title">项目 2</span>
+          <div class="fc-back-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CENTRE: PORTRAIT + NAME (Frame 113480 → Rectangle 48003) ═══ -->
+    <div class="frame-113480">
+      <!-- videos underneath the static curtain -->
+      <video class="portrait-video" muted playsinline preload="auto">
+        <source src="视频/自动.mp4" type="video/mp4">
+      </video>
+      <video class="portrait-hover-video" muted playsinline preload="auto" loop>
+        <source src="视频/长久.mp4" type="video/mp4">
+      </video>
+      <!-- static curtain on top (z-index:1) -->
+      <img class="portrait-static" src="视频/中心人物.png" alt="Regina">
+      <div class="rect-48020"></div>
+    </div>
+    <div class="name-glow-text">regina</div>
+    <div class="name-text">regina</div>
+
+    <!-- ═══ RIGHT: AS AI-PM ═══ -->
+    <div class="rect-48012"></div>
+    <div class="rect-48014"></div>
+    <!-- 项目 3 flip card -->
+    <div class="flip-card fc-p3">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"></div>
+        <div class="flip-card-back">
+          <div class="fc-back-bar"></div>
+          <span class="fc-back-title">项目 3</span>
+          <div class="fc-back-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rect-48013"></div>
+    <div class="aipm-photo">
+      <img class="aipm-static" src="AI产品.png" alt="">
+      <video class="aipm-video" muted playsinline preload="auto" loop>
+        <source src="视频/打字视频.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="aipm-sidebar-bg"></div>
+    <div class="aipm-sidebar"></div>
+    <div class="aipm-hole"></div>
+    <span class="aipm-label">As AI-PM</span>
+
+    <!-- ═══ TOP RIGHT: 项目 4 flip card ═══ -->
+    <div class="flip-card fc-p4">
+      <div class="flip-card-inner">
+        <div class="flip-card-front"></div>
+        <div class="flip-card-back">
+          <div class="fc-back-bar"></div>
+          <span class="fc-back-title">项目 4</span>
+          <div class="fc-back-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Group 26 – left skill tag "设计 · 艺术 · 运营" ═══ -->
+    <div class="tag-bar g26-bar"></div>
+    <div class="tag-star g26-sl"></div>
+    <div class="tag-star g26-sr"></div>
+    <span class="tag-text g26-text">设计 · 艺术 · 运营</span>
+    <div class="tag-star g26-ssl"></div>
+    <div class="tag-star g26-ssr"></div>
+
+    <!-- ═══ Group 27 – right skill tag "产品 · 开发 · 建模" ═══ -->
+    <div class="tag-bar g27-bar"></div>
+    <div class="tag-star g27-sl"></div>
+    <div class="tag-star g27-sr"></div>
+    <span class="tag-text g27-text">产品 · 开发 · 建模</span>
+    <div class="tag-star g27-ssl"></div>
+    <div class="tag-star g27-ssr"></div>
+
+  </div>
+  <script>
+    const DESIGN_W = 9741;
+    const DESIGN_H = 5878;
+    const frame = document.querySelector('.frame');
+
+    function scaleToFit() {
+      const scale = Math.min(
+        window.innerWidth  / DESIGN_W,
+        window.innerHeight / DESIGN_H
+      );
+      frame.style.transform = `scale(${scale})`;
+      // Make body exactly as tall as the scaled canvas so no dead space
+      document.body.style.width  = `${DESIGN_W * scale}px`;
+      document.body.style.height = `${DESIGN_H * scale}px`;
+    }
+
+    scaleToFit();
+    window.addEventListener('resize', scaleToFit);
+
+    // ── Portrait: 5s static → 5s 自动.mp4 cycle  +  2s hover → 长久 ──
+    const portraitVideo      = document.querySelector('.portrait-video');
+    const portraitHoverVideo = document.querySelector('.portrait-hover-video');
+    const portraitStatic     = document.querySelector('.portrait-static');
+    const portraitContainer  = document.querySelector('.frame-113480');
+
+    let cycleTimer = null;
+    let hoverTimer = null;
+    let isHovering = false;
+
+    function showStatic() {
+      portraitStatic.style.display     = 'block';
+      portraitVideo.style.display      = 'none';
+      portraitHoverVideo.style.display = 'none';
+      portraitVideo.pause();
+      portraitVideo.currentTime = 0;
+    }
+
+    function showCycleVideo() {
+      portraitStatic.style.display     = 'none';
+      portraitVideo.style.display      = 'block';
+      portraitHoverVideo.style.display = 'none';
+      portraitVideo.play().catch(() => {});
+    }
+
+    function showHoverVideo() {
+      portraitStatic.style.display     = 'none';
+      portraitVideo.style.display      = 'none';
+      portraitHoverVideo.style.display = 'block';
+      portraitHoverVideo.currentTime   = 0;
+      portraitHoverVideo.play().catch(() => {});
+    }
+
+    function runCycle() {
+      if (isHovering) return;
+      showStatic();
+      cycleTimer = setTimeout(() => {
+        if (isHovering) return;
+        showCycleVideo();
+        cycleTimer = setTimeout(() => runCycle(), 5000);
+      }, 2000);
+    }
+
+    // Hover: 1s wait → 长久.mp4
+    portraitContainer.addEventListener('mouseenter', () => {
+      hoverTimer = setTimeout(() => {
+        isHovering = true;
+        clearTimeout(cycleTimer);
+        showHoverVideo();
+      }, 1000);
+    });
+
+    portraitContainer.addEventListener('mouseleave', () => {
+      clearTimeout(hoverTimer);
+      if (isHovering) {
+        isHovering = false;
+        portraitHoverVideo.pause();
+        runCycle();
+      }
+    });
+
+    // Browsers may block autoplay until first interaction — retry then
+    document.addEventListener('click', () => {
+      if (portraitVideo.style.display === 'block' && portraitVideo.paused) {
+        portraitVideo.play().catch(() => {});
+      }
+    }, { once: true });
+
+    runCycle();
+
+    // ── Typing video: play on hover over bottom-right photo ──
+    const aipmPhoto  = document.querySelector('.aipm-photo');
+    const aipmVideo  = document.querySelector('.aipm-video');
+    const aipmStatic = document.querySelector('.aipm-static');
+
+    aipmPhoto.addEventListener('mouseenter', () => {
+      aipmStatic.style.opacity = '0';
+      aipmVideo.style.opacity  = '1';
+      aipmVideo.currentTime    = 0;
+      aipmVideo.play().catch(() => {});
+    });
+
+    aipmPhoto.addEventListener('mouseleave', () => {
+      aipmStatic.style.opacity = '1';
+      aipmVideo.style.opacity  = '0';
+      aipmVideo.pause();
+      aipmVideo.currentTime = 0;
+    });
+
+    // ── Top-left designer photo: play 左上角.mp4 on hover ──
+    const designerPhoto  = document.querySelector('.designer-photo');
+    const designerStatic = document.querySelector('.designer-static');
+    const designerVideo  = document.querySelector('.designer-video');
+
+    designerPhoto.addEventListener('mouseenter', () => {
+      designerStatic.style.display = 'none';
+      designerVideo.style.display  = 'block';
+      designerVideo.currentTime    = 0;
+      designerVideo.play().catch(() => {});
+    });
+
+    designerPhoto.addEventListener('mouseleave', () => {
+      designerStatic.style.display = 'block';
+      designerVideo.style.display  = 'none';
+      designerVideo.pause();
+      designerVideo.currentTime = 0;
+    });
+
+    // ── Flip cards (always rotate in same direction) ──
+    document.querySelectorAll('.flip-card').forEach(card => {
+      const inner = card.querySelector('.flip-card-inner');
+      let flipped = false;
+      let busy = false;
+
+      card.addEventListener('click', () => {
+        if (busy) return;
+        busy = true;
+
+        if (!flipped) {
+          // Front → Back: 0° → 180°
+          inner.style.transform = 'rotateY(180deg)';
+          flipped = true;
+          inner.addEventListener('transitionend', () => { busy = false; }, { once: true });
+        } else {
+          // Back → Front: continue same direction 180° → 360°
+          inner.style.transform = 'rotateY(360deg)';
+          flipped = false;
+          inner.addEventListener('transitionend', () => {
+            // silently reset to 0° so next flip starts clean
+            inner.style.transition = 'none';
+            inner.style.transform  = 'rotateY(0deg)';
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              inner.style.transition = '';
+              busy = false;
+            }));
+          }, { once: true });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
