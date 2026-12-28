@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Long+Cang&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bird.css?v=3">
+  <link rel="stylesheet" href="nav.css?v=2">
+  <link rel="stylesheet" href="star.css?v=1">
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -192,19 +195,48 @@
     }
     .flip-card-back {
       transform: rotateY(180deg);
-      background: #111111;
+      background: #000000;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 50px;
+      gap: 42px;
+      isolation: isolate;
+    }
+    .flip-card-back::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: var(--card-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: .12;
+      pointer-events: none;
+    }
+    .flip-card-back > * {
+      position: relative;
+      z-index: 1;
     }
     .fc-back-title {
-      font-family: 'PingFang HK', 'PingFang SC', 'Heiti TC', sans-serif;
+      font-family: 'Songti SC', 'STSong', 'SimSun', serif;
       font-weight: 600;
-      font-size: 140px;
+      font-size: 132px;
       color: #ffffff;
-      letter-spacing: 12px;
+      letter-spacing: 5px;
+      line-height: 1.2;
+      text-align: center;
+      max-width: 90%;
+    }
+    .fc-back-subtitle {
+      font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+      font-size: 78px;
+      line-height: 1.25;
+      letter-spacing: 3px;
+      color: #f1e8d9;
+      text-align: center;
+      max-width: 90%;
     }
     .fc-back-bar {
       width: 300px;
@@ -213,15 +245,15 @@
       border-radius: 3px;
     }
     /* Per-card position / size */
-    .fc-p1 { left: 500px;  top: 2310px; width: 1464px; height: 1451px; }
-    .fc-p2 { left: 2116px; top: 3900px; width: 1437px; height: 1439px; }
-    .fc-p3 { left: 6273px; top: 2139px; width: 1425px; height: 1437px; }
-    .fc-p4 { left: 7890px; top: 545px;  width: 1437px; height: 1436px; }
+    .fc-p1 { left: 500px;  top: 2310px; width: 1464px; height: 1451px; --card-image: url('项目1 .png'); }
+    .fc-p2 { left: 2116px; top: 3900px; width: 1437px; height: 1439px; --card-image: url('项目2.png'); }
+    .fc-p3 { left: 6273px; top: 2139px; width: 1425px; height: 1437px; --card-image: url('项目3.png'); }
+    .fc-p4 { left: 7890px; top: 545px;  width: 1437px; height: 1436px; --card-image: url('项目4.png'); }
     /* Front face images */
-    .fc-p1 .flip-card-front { background-image: url('项目1 .png'); border: 1px solid #ffaa00; }
-    .fc-p2 .flip-card-front { background-image: url('项目2.png'); }
-    .fc-p3 .flip-card-front { background-image: url('项目3.png'); }
-    .fc-p4 .flip-card-front { background-image: url('项目4.png'); background-size: 100% 100%; }
+    .flip-card-front { background-image: var(--card-image); }
+    .fc-p1 .flip-card-front { border: 1px solid #ffaa00; }
+    .fc-p4 .flip-card-front,
+    .fc-p4 .flip-card-back::before { background-size: 100% 100%; }
 
     /* ── Skill tag groups (Group 26 & 27) ── */
     .tag-bar {
@@ -299,13 +331,23 @@
 
     /* Cycle video + hover video – underneath the static curtain */
     .portrait-video,
-    .portrait-hover-video {
+    .portrait-hover-video,
+    .portrait-bird-scene {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
+    }
+
+    .portrait-bird-scene {
+      display: none;
+      opacity: 0;
+      z-index: 1;
+      object-position: center;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     /* Static portrait */
@@ -367,15 +409,6 @@
       top: 545px;
       background: rgba(0, 0, 0, 0.2);
       background-blend-mode: darken;
-    }
-
-    .rect-48014 {
-      position: absolute;
-      width: 1437px;
-      height: 1437px;
-      left: 6273px;
-      top: 2138px;
-      background: #d9d9d9;
     }
 
     .rect-48013 {
@@ -479,6 +512,13 @@
   </style>
 </head>
 <body>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-nav-home" href="index.html" aria-label="Regina 首页">Regina</a>
+    <a href="about.html">about me</a>
+    <a href="jobs.html">工作</a>
+    <a href="work.html">work</a>
+    <a href="anything-1.html" data-anything>anything</a>
+  </nav>
   <div class="frame">
 
     <!-- Background (2.png) -->
@@ -505,7 +545,8 @@
         <div class="flip-card-front"></div>
         <div class="flip-card-back">
           <div class="fc-back-bar"></div>
-          <span class="fc-back-title">项目 1</span>
+          <span class="fc-back-title">城视自然</span>
+          <span class="fc-back-subtitle">seety nature</span>
           <div class="fc-back-bar"></div>
         </div>
       </div>
@@ -516,7 +557,8 @@
         <div class="flip-card-front"></div>
         <div class="flip-card-back">
           <div class="fc-back-bar"></div>
-          <span class="fc-back-title">项目 2</span>
+          <span class="fc-back-title">魑</span>
+          <span class="fc-back-subtitle">首饰设计</span>
           <div class="fc-back-bar"></div>
         </div>
       </div>
@@ -533,6 +575,9 @@
       </video>
       <!-- static curtain on top (z-index:1) -->
       <img class="portrait-static" src="视频/中心人物.png" alt="Regina">
+      <video class="portrait-bird-scene" muted playsinline preload="none">
+        <source src="视频/小鸟场景.mp4" type="video/mp4">
+      </video>
       <div class="rect-48020"></div>
     </div>
     <div class="name-glow-text">regina</div>
@@ -540,14 +585,14 @@
 
     <!-- ═══ RIGHT: AS AI-PM ═══ -->
     <div class="rect-48012"></div>
-    <div class="rect-48014"></div>
     <!-- 项目 3 flip card -->
     <div class="flip-card fc-p3">
       <div class="flip-card-inner">
         <div class="flip-card-front"></div>
         <div class="flip-card-back">
           <div class="fc-back-bar"></div>
-          <span class="fc-back-title">项目 3</span>
+          <span class="fc-back-title">dionysus</span>
+          <span class="fc-back-subtitle">导演辅助 · 视频生成</span>
           <div class="fc-back-bar"></div>
         </div>
       </div>
@@ -570,7 +615,8 @@
         <div class="flip-card-front"></div>
         <div class="flip-card-back">
           <div class="fc-back-bar"></div>
-          <span class="fc-back-title">项目 4</span>
+          <span class="fc-back-title">tanto</span>
+          <span class="fc-back-subtitle">保护红树林</span>
           <div class="fc-back-bar"></div>
         </div>
       </div>
@@ -593,6 +639,8 @@
     <div class="tag-star g27-ssr"></div>
 
   </div>
+  <div id="cursor-star" class="cursor-star" aria-hidden="true"></div>
+  <div id="cursor-bird" class="cursor-bird" role="button" tabindex="0" aria-label="点击让小鸟飞往随机边框；长按可拖动"><img src="小鸟/站立.png" alt="" draggable="false"></div>
   <script>
     const DESIGN_W = 9741;
     const DESIGN_H = 5878;
@@ -616,11 +664,16 @@
     const portraitVideo      = document.querySelector('.portrait-video');
     const portraitHoverVideo = document.querySelector('.portrait-hover-video');
     const portraitStatic     = document.querySelector('.portrait-static');
+    const portraitBirdScene  = document.querySelector('.portrait-bird-scene');
     const portraitContainer  = document.querySelector('.frame-113480');
 
     let cycleTimer = null;
     let hoverTimer = null;
     let isHovering = false;
+    let birdSceneActive = false;
+    let birdSceneTimer = null;
+    let birdSceneResolve = null;
+    let birdScenePromise = null;
 
     function showStatic() {
       portraitStatic.style.display     = 'block';
@@ -646,10 +699,11 @@
     }
 
     function runCycle() {
-      if (isHovering) return;
+      if (isHovering || birdSceneActive) return;
+      clearTimeout(cycleTimer);
       showStatic();
       cycleTimer = setTimeout(() => {
-        if (isHovering) return;
+        if (isHovering || birdSceneActive) return;
         showCycleVideo();
         cycleTimer = setTimeout(() => runCycle(), 5000);
       }, 2000);
@@ -657,7 +711,9 @@
 
     // Hover: 1s wait → 长久.mp4
     portraitContainer.addEventListener('mouseenter', () => {
+      if (birdSceneActive) return;
       hoverTimer = setTimeout(() => {
+        if (birdSceneActive) return;
         isHovering = true;
         clearTimeout(cycleTimer);
         showHoverVideo();
@@ -666,6 +722,7 @@
 
     portraitContainer.addEventListener('mouseleave', () => {
       clearTimeout(hoverTimer);
+      if (birdSceneActive) return;
       if (isHovering) {
         isHovering = false;
         portraitHoverVideo.pause();
@@ -675,10 +732,60 @@
 
     // Browsers may block autoplay until first interaction — retry then
     document.addEventListener('click', () => {
-      if (portraitVideo.style.display === 'block' && portraitVideo.paused) {
+      if (!birdSceneActive && portraitVideo.style.display === 'block' && portraitVideo.paused) {
         portraitVideo.play().catch(() => {});
       }
     }, { once: true });
+
+    function finishBirdScene() {
+      if (!birdSceneActive) return;
+      birdSceneActive = false;
+      clearTimeout(birdSceneTimer);
+      portraitBirdScene.pause();
+      portraitBirdScene.style.opacity = '0';
+      portraitBirdScene.style.display = 'none';
+      try { portraitBirdScene.currentTime = 0; } catch (_) {}
+      runCycle();
+      const resolve = birdSceneResolve;
+      birdSceneResolve = null;
+      birdScenePromise = null;
+      if (resolve) resolve();
+    }
+
+    portraitBirdScene.addEventListener('playing', () => {
+      if (birdSceneActive) portraitBirdScene.style.opacity = '1';
+    });
+    portraitBirdScene.addEventListener('timeupdate', () => {
+      if (!birdSceneActive || !Number.isFinite(portraitBirdScene.duration)) return;
+      const remaining = portraitBirdScene.duration - portraitBirdScene.currentTime;
+      if (remaining < 0.4) portraitBirdScene.style.opacity = String(Math.max(0, remaining / 0.4));
+    });
+    portraitBirdScene.addEventListener('ended', finishBirdScene);
+    portraitBirdScene.addEventListener('error', finishBirdScene);
+
+    window.playPortraitBirdScene = () => {
+      if (birdSceneActive) return birdScenePromise;
+      birdSceneActive = true;
+      isHovering = false;
+      clearTimeout(cycleTimer);
+      clearTimeout(hoverTimer);
+      portraitVideo.pause();
+      portraitHoverVideo.pause();
+      portraitVideo.style.display = 'none';
+      portraitHoverVideo.style.display = 'none';
+      portraitStatic.style.display = 'block';
+      portraitBirdScene.style.opacity = '0';
+      portraitBirdScene.style.display = 'block';
+      birdScenePromise = new Promise(resolve => { birdSceneResolve = resolve; });
+      birdSceneTimer = setTimeout(finishBirdScene, 15000);
+      try {
+        const playback = portraitBirdScene.play();
+        if (playback?.catch) playback.catch(finishBirdScene);
+      } catch (_) {
+        finishBirdScene();
+      }
+      return birdScenePromise;
+    };
 
     runCycle();
 
@@ -752,5 +859,8 @@
       });
     });
   </script>
+  <script src="bird.js?v=6" defer></script>
+  <script src="star.js?v=1" defer></script>
+  <script src="nav.js" defer></script>
 </body>
 </html>

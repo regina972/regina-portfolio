@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拍照 · Regina</title>
+  <link rel="stylesheet" href="nav.css?v=2">
+  <link rel="stylesheet" href="page.css?v=23">
+  <link rel="stylesheet" href="camera.css?v=2">
+  <script src="nav.js" defer></script>
+  <script src="camera.js?v=2" defer></script>
+</head>
+<body class="camera-page-body">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-nav-home" href="index.html" aria-label="Regina 首页">Regina</a>
+    <a href="about.html">about me</a>
+    <a href="jobs.html">工作</a>
+    <a href="work.html">work</a>
+    <a href="anything-1.html" data-anything>anything</a>
+  </nav>
+  <main class="camera-layout">
+    <header class="camera-heading">
+      <p class="camera-eyebrow">REGINA CAMERA · 01</p>
+      <h1>拍一张照片</h1>
+      <p>打开镜头，按下快门，把这一刻贴到下方的小黑板。</p>
+    </header>
+
+    <section class="camera-device" aria-label="拍照区">
+      <div class="camera-device-top">
+        <span class="camera-indicator" aria-hidden="true"></span>
+        <span>LIVE VIEW</span>
+        <span class="camera-device-mark">R</span>
+      </div>
+      <div class="camera-viewfinder" id="camera-viewfinder">
+        <video id="camera-preview" autoplay playsinline muted hidden></video>
+        <div class="camera-placeholder" id="camera-placeholder">
+          <span class="camera-placeholder-lens" aria-hidden="true"></span>
+          <p>打开摄像头后，画面会出现在这里</p>
+        </div>
+        <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+        <span class="camera-frame-corner camera-frame-corner-top" aria-hidden="true"></span>
+        <span class="camera-frame-corner camera-frame-corner-bottom" aria-hidden="true"></span>
+      </div>
+      <div class="camera-controls">
+        <button class="camera-control" id="camera-toggle" type="button">打开摄像头</button>
+        <button class="camera-shutter" id="camera-shutter" type="button" aria-label="拍照" disabled><span></span></button>
+        <span aria-hidden="true"></span>
+      </div>
+      <p class="camera-status" id="camera-status" role="status" aria-live="polite">点击“打开摄像头”开始拍照。</p>
+    </section>
+
+    <section class="photo-board" id="photo-board" aria-label="已拍照片的小黑板" hidden>
+      <div class="photo-board-heading">
+        <h2>小黑板</h2>
+        <span>PHOTO BOARD</span>
+      </div>
+      <div class="photo-board-list" id="photo-board-list"></div>
+      <p class="photo-board-empty" id="photo-board-empty">拍下的照片会贴在这里。</p>
+    </section>
+  </main>
+  <dialog class="camera-dialog" id="camera-dialog" aria-labelledby="camera-dialog-title" aria-describedby="camera-dialog-message">
+    <div class="camera-dialog-icon" aria-hidden="true">◉</div>
+    <h2 id="camera-dialog-title">打开摄像头</h2>
+    <p id="camera-dialog-message">要打开摄像头拍照吗？浏览器接下来会请求摄像头权限。</p>
+    <div class="camera-dialog-actions">
+      <button id="camera-dialog-close" type="button">稍后</button>
+      <button id="camera-dialog-confirm" type="button">打开摄像头</button>
+    </div>
+  </dialog>
+</body>
+</html>

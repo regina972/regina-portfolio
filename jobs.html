@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工作 · Regina</title>
+  <link rel="stylesheet" href="nav.css?v=2">
+  <link rel="stylesheet" href="page.css?v=14">
+  <script src="nav.js" defer></script>
+  <script src="jobs.js?v=10" defer></script>
+</head>
+<body class="jobs-page-body">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-nav-home" href="index.html" aria-label="Regina 首页">Regina</a>
+    <a href="about.html">about me</a>
+    <a href="jobs.html" aria-current="page">工作</a>
+    <a href="work.html">work</a>
+    <a href="anything-1.html" data-anything>anything</a>
+  </nav>
+  <main class="page-shell jobs-page">
+    <h1 class="page-eyebrow">Experience</h1>
+    <div class="train-switcher">
+      <div class="train-stage">
+        <div class="train-rail" aria-hidden="true"></div>
+        <div class="train-smoke" aria-hidden="true"><img src="火车烟雾-透明.png" alt=""><img src="火车烟雾-透明.png" alt=""></div>
+        <div class="train-vehicle" role="button" tabindex="0" aria-label="点击小火车前往下一站，或拖动小火车选择站点"><img src="小火车-透明.png" alt="" decoding="async"></div>
+      </div>
+      <div class="train-stops" role="tablist" aria-label="切换实习经历">
+        <button class="train-stop" id="experience-tab-1" type="button" role="tab" aria-controls="experience-1" aria-selected="true">得物</button>
+        <button class="train-stop" id="experience-tab-2" type="button" role="tab" aria-controls="experience-2" aria-selected="false" tabindex="-1">阿里云</button>
+        <button class="train-stop" id="experience-tab-3" type="button" role="tab" aria-controls="experience-3" aria-selected="false" tabindex="-1">滴滴</button>
+        <button class="train-stop" id="experience-tab-4" type="button" role="tab" aria-controls="experience-4" aria-selected="false" tabindex="-1">腾讯</button>
+      </div>
+      <p class="visually-hidden train-announcement" aria-live="polite"></p>
+    </div>
+    <div class="experience-list">
+      <article class="experience-card" id="experience-1" role="tabpanel" aria-labelledby="experience-tab-1">
+        <header class="experience-header">
+          <div><h2>得物 · 国际化</h2><p class="experience-role">AI 营销产品</p></div>
+          <p class="experience-date">2025.08 - 2025.09</p>
+        </header>
+        <p class="experience-overview">负责韩国、俄罗斯海外广告素材自动化生产方案，解决跨平台内容适配与规模化生产问题，降低广告素材规模化生产成本。</p>
+        <ul class="experience-points">
+          <li><strong>竞品分析：</strong>系统调研不同国家内容电商、传统电商、广告营销平台等不同定位竞品的素材风格偏好，拆解不同国家、平台与品类的视觉风格、商品展示及营销表达差异；利用 VLM 提取并清洗竞品图像标签，构建可供 RAG 检索的素材知识库。</li>
+          <li><strong>输入规范：</strong>针对商品主体还原失败、风格偏移及营销信息错误等生成 Bad Case，制定白底图、参考图及商品信息的标准化输入规范，明确商品主体、视觉参考与营销文案的规范架构与可变信息，并通过 Prompt 约束降低生成过程中的商品事实错误与内容偏差。</li>
+          <li><strong>工作流搭建：</strong>基于 Coze 平台，整合大语言模型与图像生成模型能力，构建从商品输入、平台风格适配、图像生成、营销文案生成及多规格输出的完整链路，搭建自动化广告素材生产工作流，实现多品类素材批量生成与规模化交付。</li>
+          <li><strong>效果验证：</strong>支持万张级广告素材规模化生产，人均素材日产能提升 22%，广告素材返工率由 30% 降至 15%；通过 AB Test 横向对比不同生成策略表现，持续跟踪 CTR、CV 等核心业务投放指标，并基于实验结果迭代整体生成策略。</li>
+        </ul>
+      </article>
+
+      <article class="experience-card" id="experience-2" role="tabpanel" aria-labelledby="experience-tab-2">
+        <header class="experience-header">
+          <div>
+            <div class="experience-title-row">
+              <h2>阿里云 · 通义实验室 · 万相</h2>
+              <a class="experience-document" href="https://alidocs.dingtalk.com/i/nodes/2Amq4vjg89jyZdNnCpE1Aa2jW3kdP0wQ" target="_blank" rel="noopener noreferrer">查看相关文档 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="experience-role">AI 多模态产品</p>
+          </div>
+          <p class="experience-date">2025.09 - 2026.04</p>
+        </header>
+        <p class="experience-overview">参与通义万相图像产品 2.5-2.7 版本迭代，围绕模型生成质量与用户体验，负责用户需求分析、模型评测设计、问题归因、训练数据构建及功能设计。</p>
+        <ul class="experience-points">
+          <li><strong>模型测评体系建设：</strong>调研 10+ 国内外主流图像模型，设计覆盖多场景、多用途、多风格的 Benchmark 测试集，建立包含图像质量、美学表现、语义遵循等维度的评测框架；制定主客观评分标准，结合美学专家评测输出模型能力雷达图，并参与内部 Agent 及人像图像理解模型专项评测。</li>
+          <li><strong>多维格子搭建：</strong>针对 C 端用户提示词表达分散、难以精准定位分析的问题，搭建风格、内容、图像参数的多维数据分类体系；聚类分析 10,000+ 条真实提示词及 100,000+ 张 SFT 优质图像，定位 100+ 类细分生成问题和训练样本覆盖缺口。</li>
+          <li><strong>训练数据构建：</strong>面向人像、场景、图文、海报等场景，设计差异化 System Prompt 与图像描述规则，调用视觉理解模型对优质图像进行结构化反标，提取人物、构图、风格、文字排版等信息，生成高质量描述性 caption，支持模型能力优化。</li>
+          <li><strong>功能策略：</strong>针对人像同质化问题，主导“人像神态、特征、真实性生成”专项，上线千人千面功能；针对局部微调需求，参与设计并测试包含图层增删、跨图融合等 20 余项能力的交互式编辑框架。两项功能均已在 2.7 版本上线。</li>
+        </ul>
+      </article>
+
+      <article class="experience-card" id="experience-3" role="tabpanel" aria-labelledby="experience-tab-3">
+        <header class="experience-header">
+          <div><h2>滴滴 · IBG</h2><p class="experience-role">策略产品</p></div>
+          <p class="experience-date">2026.06 - 2026.08</p>
+        </header>
+        <p class="experience-overview">面向墨西哥信用卡业务，负责争议调扣案件处理效率优化及核心系统、CRM 产品迭代，通过数据分析、自动审批策略和业务流程优化，降低人工审核成本并提升运营效率。</p>
+        <ul class="experience-points">
+          <li><strong>数据分析：</strong>梳理派案、经办、复核及结案等核心流程，设计关键操作埋点；使用 SQL 分析 100,000+ 条案件记录，搭建看板监控各阶段耗时、流转漏斗及重复操作情况，识别复核问题场景，为自动审批策略提供数据依据。</li>
+          <li><strong>自动审批工作流：</strong>针对人工分发与复核成本高、案件理由非结构化等问题，设计自动化工作流；通过规则流程对案件上报理由进行自然语言识别、拆分归因与结构化转换，协同业务团队梳理审核规则，制定自动化准入条件及异常案件人工兜底机制。</li>
+          <li><strong>功能需求：</strong>负责 CrediPlus 分期合约状态及变更记录、Installment History 多维筛选等需求，设计业务字段、状态流转、查询条件及数据映射规则；推进取现手续费优惠券等需求，从 PRD、交互方案、跨系统接口协作到测试验收，推动功能上线。</li>
+          <li><strong>其他工作：</strong>研究墨西哥信用卡争议规则及竞品业务流程，梳理本地化业务差异，面向墨西哥团队开展全英文需求汇报与讨论，支持跨区域需求对齐及产品方案落地。</li>
+        </ul>
+      </article>
+
+      <article class="experience-card" id="experience-4" role="tabpanel" aria-labelledby="experience-tab-4">
+        <header class="experience-header">
+          <div><h2>腾讯 · IEG</h2><p class="experience-role">AI 策略产品</p></div>
+          <p class="experience-date">2026.06 - 2026.08</p>
+        </header>
+        <p class="experience-overview">参与腾讯游戏安全、视频巡查服务智能化与玩家共治社区建设，负责用户行为数据分析、社区成长策略研究及 AI Agent 搭建，推动社区治理与业务流程效率优化。</p>
+        <ul class="experience-points">
+          <li><strong>数据分析与用户分层：</strong>基于视频巡查 6、7 月 264 万+条审核日志，使用 SQL 分析 17.7 万+用户的参与漏斗、活跃留存及行为贡献；发现 10.2% 的高频用户贡献 50.2% 的审核量、81.6% 的用户活跃不超过 3 天，据此构建用户分层策略。</li>
+          <li><strong>社区成长与治理机制：</strong>研究玩家准入考核、多人协同判定及结果反馈机制，结合参与频次、贡献量与审核质量，设计短期任务激励、长期等级成长、积分权益及赛季重置方案；探索审核能力与任务难度匹配机制。</li>
+          <li><strong>AI Agent 工作流设计：</strong>基于 LLM、System Prompt、知识库及 MCP/API 架构，梳理服务接入、接口联调与异常排障、智能建单、统计分析、案例全链路查询及配置管理六大工作流；设计意图识别、跨工作流任务编排与工具调用策略。</li>
+          <li><strong>业务流程与可靠性优化：</strong>梳理案例建单、视频转录、审核结算的完整业务链路，设计 Agent 参数校验、人工确认、权限控制、异常排障及版本管理规则，提升复杂业务流程的自动化能力与执行可靠性。</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
