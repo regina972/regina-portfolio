@@ -14,7 +14,180 @@
   const dialogMessage = document.querySelector('#camera-dialog-message');
   const dialogConfirm = document.querySelector('#camera-dialog-confirm');
   const dialogClose = document.querySelector('#camera-dialog-close');
+  const drawing = document.querySelector('#camera-drawing');
+  const undo = document.querySelector('#camera-undo');
+  const clear = document.querySelector('#camera-clear');
+  const drop = document.querySelector('#camera-drop');
+  const colors = [...document.querySelectorAll('[data-draw-color]')];
   if (!video || !placeholder || !viewfinder || !toggle || !shutter || !flash || !status || !boardSection || !board || !empty || !dialog || !dialogTitle || !dialogMessage || !dialogConfirm || !dialogClose) return;
+
+  const ink = drawing.getContext('2d');
+  let strokes = [];
+  let activeStroke = null;
+  let drawWidth = 0;
+  let drawHeight = 0;
+  let selectedColor = colors[0].dataset.drawColor;
+  let fallFrame = 0;
+  let lastFallTime = 0;
+  let fallStarted = 0;
+
+  function updateDrawingTools() {
+    undo.disabled = clear.disabled = !strokes.length;
+    drop.disabled = !strokes.some(stroke => !stroke.dropped && stroke !== activeStroke);
+  }
+
+  function paint() {
+    ink.clearRect(0, 0, drawWidth, drawHeight);
+    for (const stroke of strokes) {
+      const points = stroke.points;
+      if (!points.length) continue;
+      ink.beginPath();
+      ink.strokeStyle = stroke.color;
+      ink.fillStyle = stroke.color;
+      ink.lineWidth = 5;
+      ink.lineCap = 'round';
+      ink.lineJoin = 'round';
+      if (points.length === 1) {
+        ink.arc(points[0].x, points[0].y, 2.5, 0, Math.PI * 2);
+        ink.fill();
+      } else {
+        ink.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++) ink.lineTo(points[i].x, points[i].y);
+        ink.stroke();
+      }
+    }
+  }
+
+  function resizeDrawing() {
+    const width = drawing.clientWidth;
+    const height = drawing.clientHeight;
+    if (!width || !height) return;
+    if (drawWidth && drawHeight) {
+      const sx = width / drawWidth;
+      const sy = height / drawHeight;
+      for (const stroke of strokes) for (const point of stroke.points) {
+        point.x *= sx; point.px *= sx;
+        point.y *= sy; point.py *= sy;
+      }
+      for (const stroke of strokes) if (stroke.lengths) {
+        stroke.lengths = stroke.points.slice(1).map((point, index) => Math.hypot(point.x - stroke.points[index].x, point.y - stroke.points[index].y));
+      }
+    }
+    drawWidth = width;
+    drawHeight = height;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    drawing.width = Math.round(width * ratio);
+    drawing.height = Math.round(height * ratio);
+    ink.setTransform(ratio, 0, 0, ratio, 0, 0);
+    paint();
+  }
+
+  function pointFromEvent(event) {
+    const rect = drawing.getBoundingClientRect();
+    return { x: Math.max(3, Math.min(drawWidth - 3, event.clientX - rect.left)), y: Math.max(3, Math.min(drawHeight - 3, event.clientY - rect.top)) };
+  }
+
+  drawing.addEventListener('pointerdown', event => {
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+    event.preventDefault();
+    drawing.setPointerCapture(event.pointerId);
+    const { x, y } = pointFromEvent(event);
+    activeStroke = { color: selectedColor, dropped: false, points: [{ x, y, px: x, py: y }] };
+    strokes.push(activeStroke);
+    updateDrawingTools();
+    paint();
+  });
+  drawing.addEventListener('pointermove', event => {
+    if (!activeStroke || !drawing.hasPointerCapture(event.pointerId)) return;
+    const { x, y } = pointFromEvent(event);
+    const points = activeStroke.points;
+    const last = points[points.length - 1];
+    if (Math.hypot(x - last.x, y - last.y) < 5) return;
+    points.push({ x, y, px: x, py: y });
+    paint();
+  });
+  function finishStroke() { activeStroke = null; updateDrawingTools(); }
+  drawing.addEventListener('pointerup', finishStroke);
+  drawing.addEventListener('pointercancel', finishStroke);
+  colors.forEach(button => button.addEventListener('click', () => {
+    selectedColor = button.dataset.drawColor;
+    colors.forEach(color => {
+      const selected = color === button;
+      color.classList.toggle('is-selected', selected);
+      color.setAttribute('aria-pressed', String(selected));
+    });
+  }));
+  undo.addEventListener('click', () => {
+    strokes.pop();
+    paint();
+    updateDrawingTools();
+  });
+  clear.addEventListener('click', () => {
+    strokes = [];
+    cancelAnimationFrame(fallFrame);
+    fallFrame = 0;
+    paint();
+    updateDrawingTools();
+  });
+
+  function fall(time) {
+    const dt = Math.min((time - lastFallTime) / 16.67 || 1, 2);
+    lastFallTime = time;
+    const floor = drawHeight - 4;
+    let moving = false;
+    for (const stroke of strokes.filter(item => item.dropped && !item.settled)) {
+      const points = stroke.points;
+      for (const point of points) {
+        const vx = (point.x - point.px) * .985;
+        const vy = (point.y - point.py) * .985;
+        point.px = point.x;
+        point.py = point.y;
+        point.x += vx * dt;
+        point.y += vy * dt + .58 * dt * dt;
+        if (point.y > floor) { point.y = floor; point.py = point.y + vy * .12; }
+        point.x = Math.max(3, Math.min(drawWidth - 3, point.x));
+      }
+      for (let pass = 0; pass < 5; pass++) {
+        for (let i = 1; i < points.length; i++) {
+          const a = points[i - 1], b = points[i];
+          const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const difference = (length - stroke.lengths[i - 1]) / length * .5;
+          const dx = (b.x - a.x) * difference, dy = (b.y - a.y) * difference;
+          a.x += dx; a.y += dy; b.x -= dx; b.y -= dy;
+        }
+        for (const point of points) {
+          point.x = Math.max(3, Math.min(drawWidth - 3, point.x));
+          point.y = Math.min(floor, point.y);
+        }
+      }
+      if (points.some(point => point.y < floor - 1 || Math.abs(point.y - point.py) > .5)) moving = true;
+    }
+    paint();
+    if (moving && time - fallStarted < 7000) fallFrame = requestAnimationFrame(fall);
+    else {
+      strokes.forEach(stroke => { if (stroke.dropped) stroke.settled = true; });
+      fallFrame = 0;
+      setStatus('画笔已经落下，可以继续画，也可以拍照。');
+    }
+  }
+
+  drop.addEventListener('click', () => {
+    const fresh = strokes.filter(stroke => !stroke.dropped && stroke !== activeStroke);
+    if (!fresh.length) return;
+    for (const stroke of fresh) {
+      stroke.dropped = true;
+      stroke.settled = false;
+      stroke.lengths = stroke.points.slice(1).map((point, index) => Math.hypot(point.x - stroke.points[index].x, point.y - stroke.points[index].y));
+    }
+    updateDrawingTools();
+    if (!fallFrame) {
+      lastFallTime = 0;
+      fallStarted = performance.now();
+      fallFrame = requestAnimationFrame(fall);
+    }
+    setStatus('画笔正在掉落…');
+  });
+  new ResizeObserver(resizeDrawing).observe(drawing);
 
   let stream = null;
   let busy = false;
@@ -235,14 +408,20 @@
     shutter.disabled = true;
     try {
       const canvas = document.createElement('canvas');
-      const scale = Math.min(1, 1280 / video.videoWidth);
-      canvas.width = Math.round(video.videoWidth * scale);
-      canvas.height = Math.round(video.videoHeight * scale);
+      const frameRatio = drawWidth / drawHeight;
+      canvas.width = Math.min(video.videoWidth, 1280);
+      canvas.height = Math.round(canvas.width / frameRatio);
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Canvas unavailable');
+      const sourceWidth = Math.min(video.videoWidth, video.videoHeight * frameRatio);
+      const sourceHeight = Math.min(video.videoHeight, video.videoWidth / frameRatio);
+      const sourceX = (video.videoWidth - sourceWidth) / 2;
+      const sourceY = (video.videoHeight - sourceHeight) / 2;
       context.translate(canvas.width, 0);
       context.scale(-1, 1);
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      context.drawImage(video, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, canvas.width, canvas.height);
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.drawImage(drawing, 0, 0, canvas.width, canvas.height);
       flash.classList.remove('is-flashing');
       void flash.offsetWidth;
       flash.classList.add('is-flashing');

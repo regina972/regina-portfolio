@@ -6,9 +6,9 @@
   <title>拍照 · Regina</title>
   <link rel="stylesheet" href="nav.css?v=2">
   <link rel="stylesheet" href="page.css?v=23">
-  <link rel="stylesheet" href="camera.css?v=2">
+  <link rel="stylesheet" href="camera.css?v=3">
   <script src="nav.js" defer></script>
-  <script src="camera.js?v=2" defer></script>
+  <script src="camera.js?v=3" defer></script>
 </head>
 <body class="camera-page-body">
   <nav class="site-nav" aria-label="主导航">
@@ -22,7 +22,7 @@
     <header class="camera-heading">
       <p class="camera-eyebrow">REGINA CAMERA · 01</p>
       <h1>拍一张照片</h1>
-      <p>打开镜头，按下快门，把这一刻贴到下方的小黑板。</p>
+      <p>打开镜头，画下这一刻，让线条落下，再把它贴到小黑板。</p>
     </header>
 
     <section class="camera-device" aria-label="拍照区">
@@ -37,9 +37,19 @@
           <span class="camera-placeholder-lens" aria-hidden="true"></span>
           <p>打开摄像头后，画面会出现在这里</p>
         </div>
+        <canvas class="camera-drawing" id="camera-drawing" aria-label="在画面上绘画"></canvas>
         <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
         <span class="camera-frame-corner camera-frame-corner-top" aria-hidden="true"></span>
         <span class="camera-frame-corner camera-frame-corner-bottom" aria-hidden="true"></span>
+      </div>
+      <div class="camera-drawing-tools" aria-label="画画工具">
+        <span class="camera-tools-label">画笔</span>
+        <button class="camera-color is-selected" type="button" data-draw-color="#ed5855" aria-label="红色画笔" aria-pressed="true" style="--swatch:#ed5855"></button>
+        <button class="camera-color" type="button" data-draw-color="#f6eee3" aria-label="白色画笔" aria-pressed="false" style="--swatch:#f6eee3"></button>
+        <button class="camera-color" type="button" data-draw-color="#74b7d6" aria-label="蓝色画笔" aria-pressed="false" style="--swatch:#74b7d6"></button>
+        <button class="camera-tool-button" id="camera-undo" type="button" disabled>撤销</button>
+        <button class="camera-tool-button" id="camera-clear" type="button" disabled>清空</button>
+        <button class="camera-drop-button" id="camera-drop" type="button" disabled>掉落 ↓</button>
       </div>
       <div class="camera-controls">
         <button class="camera-control" id="camera-toggle" type="button">打开摄像头</button>
