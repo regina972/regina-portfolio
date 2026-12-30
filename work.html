@@ -4,10 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · Regina</title>
-  <link rel="stylesheet" href="nav.css?v=2">
-  <link rel="stylesheet" href="page.css?v=22">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="page.css?v=32">
+  <link rel="stylesheet" href="puzzle.css?v=20">
   <script src="nav.js" defer></script>
-  <script src="work.js?v=10" defer></script>
+  <script src="work.js?v=20" defer></script>
+  <script src="puzzle.js?v=19" defer></script>
 </head>
 <body class="work-page-body">
   <nav class="site-nav" aria-label="主导航">
@@ -24,7 +26,29 @@
         <path class="work-cord-hit" d="M -20 30 C 120 24 184 41 284 70 C 408 109 485 159 600 159 C 715 159 792 109 916 70 C 1016 41 1080 24 1220 30" />
         <image class="work-camera-icon" href="悬挂相机-黑红.png" x="523" y="136" width="152" height="114" role="button" tabindex="0" aria-label="双击进入拍照页面；左右拖动沿线滑动，上下拖动拉扯绳线" />
       </svg>
+      <div class="work-cat-coin" role="button" tabindex="0" aria-label="拖动小猫金币到中间，切换下方内容"><img src="小猫金币.png" alt=""></div>
+      <div class="work-puzzle-hanger" id="work-puzzle-hanger">
+        <button class="work-puzzle-piece" id="work-puzzle-piece" type="button" aria-label="拖动拼图到照片缺口">
+          <canvas id="work-puzzle-piece-canvas" width="176" height="176" aria-hidden="true"></canvas>
+        </button>
+      </div>
     </div>
+    <section class="work-puzzle" aria-label="摄影作品拼图与相册">
+      <div class="work-puzzle-heading"><span>PHOTOGRAPHY / 01</span><h1>摄影作品</h1><button class="work-flower-meaning" id="work-flower-meaning" type="button" aria-pressed="false">鸢尾花的花语</button></div>
+      <button class="work-music-toggle" id="work-music-toggle" type="button" aria-pressed="false" aria-label="播放页面音乐：圭塘路" title="播放：圭塘路">♫</button>
+      <audio id="work-page-audio" src="音频/圭塘路.m4a" preload="metadata" loop></audio>
+      <div class="work-puzzle-stage" id="work-puzzle-stage">
+        <div class="work-puzzle-board" id="work-puzzle-board"><canvas id="work-puzzle-canvas" width="776" height="536" role="img" aria-label="紫色鸢尾花照片的拼图，右上方缺少一块"></canvas></div>
+        <div class="work-puzzle-scatter" id="work-puzzle-scatter"></div>
+        <div class="work-photo-carousel" id="work-photo-carousel" aria-label="摄影作品切换：点击旁边的照片或左右滑动" hidden>
+          <div class="work-photo-cards" id="work-photo-cards"></div>
+        </div>
+      </div>
+      <div class="work-puzzle-footer"><span class="work-puzzle-status" id="work-puzzle-status" role="status" aria-live="polite">拖动碎片到空缺处。</span><button id="work-puzzle-reset" type="button" hidden>打散重拼</button></div>
+    </section>
+    <section class="work-cat-panel" id="work-cat-panel" aria-label="关于小猫" hidden>
+      <a class="work-cat-link" href="https://www.xiaohongshu.com/user/profile/616d06f1000000001f03c062" target="_blank" rel="noopener noreferrer">SEE SOMETHING</a>
+    </section>
   </main>
 </body>
 </html>

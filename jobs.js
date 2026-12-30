@@ -31,14 +31,25 @@
   let frame = null;
   let pointer = null;
   let facingLeft = false;
+  let firstArrival = false;
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
   const positionFor = index => Math.max(0, stage.clientWidth - train.offsetWidth) * index / (tabs.length - 1);
   const updateBackground = x => {
-    const aliyunX = positionFor(1);
-    const proximity = clamp(1 - Math.abs(x - aliyunX) / Math.max(1, aliyunX), 0, 1);
-    const reveal = proximity * proximity * (3 - 2 * proximity);
-    document.body.style.setProperty('--background-opacity', (reveal * .2).toFixed(3));
+    if (!firstArrival) {
+      ['dewu', 'aliyun', 'didi', 'tencent'].forEach(name =>
+        document.body.style.setProperty(`--${name}-background-opacity`, '0'));
+      return;
+    }
+    const spacing = Math.max(1, positionFor(1) - positionFor(0));
+    const reveal = index => {
+      const proximity = clamp(1 - Math.abs(x - positionFor(index)) / spacing, 0, 1);
+      return proximity * proximity * (3 - 2 * proximity) * .7;
+    };
+    document.body.style.setProperty('--dewu-background-opacity', reveal(0).toFixed(3));
+    document.body.style.setProperty('--aliyun-background-opacity', reveal(1).toFixed(3));
+    document.body.style.setProperty('--didi-background-opacity', reveal(2).toFixed(3));
+    document.body.style.setProperty('--tencent-background-opacity', reveal(3).toFixed(3));
   };
   const faceTrain = reverse => {
     if (facingLeft === reverse) return;
@@ -90,6 +101,15 @@
     if (announcement) announcement.textContent = `已到达${tabs[index].textContent}站`;
   }
 
+  function revealFirstArrival() {
+    if (firstArrival) return;
+    firstArrival = true;
+    document.body.classList.add('is-first-arrival');
+    document.body.classList.remove('is-train-intro');
+    updateBackground(currentX);
+    window.setTimeout(() => document.body.classList.remove('is-first-arrival'), 3000);
+  }
+
   function step(now) {
     if (!motion) return;
     const progress = clamp((now - motion.start) / motion.duration, 0, 1);
@@ -102,6 +122,7 @@
     }
     const arrived = motion.index;
     stopMotion();
+    revealFirstArrival();
     showExperience(arrived);
   }
 
@@ -190,11 +211,16 @@
   window.addEventListener('resize', () => {
     if (pointer) return;
     stopMotion();
-    placeTrain(positionFor(destination), false);
-    showExperience(destination);
+    if (!firstArrival) {
+      placeTrain(-train.offsetWidth, false);
+      goTo(destination, true);
+    } else {
+      placeTrain(positionFor(destination), false);
+      showExperience(destination);
+    }
   });
 
-  showExperience(0);
+  panels.forEach(panel => { panel.hidden = true; });
   placeTrain(-train.offsetWidth, false);
   const trainImage = train.querySelector('img');
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => goTo(0, true)));

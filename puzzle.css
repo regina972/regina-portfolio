@@ -1,0 +1,221 @@
+.work-puzzle-hanger {
+  position: absolute;
+  z-index: 2;
+  width: 110px;
+  height: 132px;
+  transform: translateX(-50%) translate(var(--drag-x, 0px), var(--drag-y, 0px));
+  transition: transform .34s cubic-bezier(.2, 1.25, .4, 1), opacity .25s ease;
+}
+
+.work-puzzle-hanger::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 42px;
+  background: #37343a;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.work-puzzle-hanger.is-dragging { transition: none; }
+.work-puzzle-hanger.is-fallen { transition: none; }
+.work-puzzle-hanger.is-detached::before,
+.work-puzzle-hanger.is-fallen::before,
+.work-puzzle-hanger.is-returning::before,
+.work-puzzle-hanger.is-solved::before { opacity: 0; }
+.work-puzzle-hanger.is-solved { opacity: 0; pointer-events: none; }
+.work-hanging-camera.is-cat-content .work-puzzle-hanger { opacity: 0; pointer-events: none; }
+
+.work-puzzle-piece {
+  position: absolute;
+  top: 33px;
+  left: 8px;
+  width: 94px;
+  height: 94px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 8px 8px rgba(24, 19, 27, .32));
+}
+
+.work-puzzle-piece:active { cursor: grabbing; }
+.work-puzzle-piece:focus-visible { outline: 2px dashed #9a4f83; outline-offset: 3px; }
+.work-puzzle-piece canvas { display: block; width: 100%; height: 100%; }
+
+.work-puzzle {
+  position: relative;
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 0 0 100px;
+  text-align: center;
+}
+
+.work-puzzle-heading > span { color: #a64045; font: 12px/1.4 Arial, sans-serif; letter-spacing: .26em; }
+.work-puzzle-heading h1 { margin: 8px 0 6px; font-size: clamp(32px, 4vw, 48px); font-weight: 400; }
+.work-flower-meaning {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #777078;
+  cursor: pointer;
+  min-width: 10em;
+  min-height: 1.4em;
+  font: 22px/1.4 'Songti SC', 'STSong', 'SimSun', serif;
+  transition: color .35s ease;
+}
+.work-flower-meaning:hover { color: #8452aa; }
+.work-flower-meaning.is-revealed { color: #7731c5; font-weight: 600; }
+.work-flower-typed::after { content: ''; display: inline-block; height: .95em; margin-left: 2px; border-right: 2px solid currentColor; vertical-align: -.1em; animation: work-type-caret .75s steps(1) infinite; }
+@keyframes work-type-caret { 50% { opacity: 0; } }
+.work-flower-meaning:focus-visible { outline: 2px solid #8750ae; outline-offset: 5px; }
+
+.work-music-toggle {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #d7cbd4;
+  border-radius: 999px;
+  background: #fff;
+  color: #665b66;
+  cursor: pointer;
+  font: 20px/1 Arial, sans-serif;
+  transition: border-color .2s ease, color .2s ease;
+}
+.work-music-toggle:hover, .work-music-toggle.is-playing { border-color: #9b69b4; color: #7945a2; }
+.work-music-toggle:focus-visible { outline: 2px solid #8750ae; outline-offset: 3px; }
+
+.work-puzzle-stage {
+  position: relative;
+  width: 100%;
+  height: 850px;
+  margin-top: 18px;
+}
+.work-puzzle-stage.is-gallery {
+  left: 50%;
+  width: min(1500px, calc(100vw - 32px));
+  height: var(--gallery-stage-height, 772px);
+  transform: translateX(-50%);
+}
+
+.work-puzzle-board {
+  position: absolute;
+  top: 156px;
+  left: 50%;
+  width: min(776px, 100%);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 16px 42px rgba(35, 28, 38, .14);
+  transform: translateX(-50%);
+  transition: box-shadow .2s ease, opacity .25s ease;
+}
+
+.work-puzzle-board.is-targeted { box-shadow: 0 0 0 4px #ad5b94, 0 16px 42px rgba(35, 28, 38, .16); }
+.work-puzzle-board.is-dissolving { z-index: 4; opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+.work-puzzle-board canvas { display: block; width: 100%; height: auto; }
+.work-puzzle-board.is-flashing canvas { animation: work-puzzle-flash .56s ease-out; }
+@keyframes work-puzzle-flash { 0%, 100% { filter: brightness(1); } 35% { filter: brightness(1.23); } }
+
+.work-puzzle-scatter { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.work-scatter-piece {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+  filter: drop-shadow(0 6px 7px rgba(24, 19, 27, .28));
+  transform: rotate(var(--piece-rotation, 0deg));
+}
+.work-scatter-piece:active { cursor: grabbing; }
+.work-scatter-piece.is-scattering {
+  pointer-events: none;
+  transition: left 1.35s cubic-bezier(.14, .62, .2, 1), top 1.35s cubic-bezier(.14, .62, .2, 1), transform 1.35s ease;
+}
+.work-scatter-piece:focus-visible { outline: 2px dashed #9a4f83; outline-offset: 3px; }
+.work-scatter-piece canvas { display: block; width: 100%; height: 100%; }
+
+.work-photo-carousel {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+.work-photo-carousel[hidden], .work-puzzle-board[hidden] { display: none; }
+.work-photo-cards { position: absolute; inset: 0; }
+.work-photo-card {
+  position: absolute;
+  top: var(--gallery-center-y, 424px);
+  left: 50%;
+  z-index: var(--card-layer, 1);
+  box-sizing: border-box;
+  width: var(--gallery-card-width, 776px);
+  aspect-ratio: 776 / 536;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 18px 42px rgba(30, 24, 31, .16);
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateX(var(--card-x, 0px)) scale(var(--card-scale, 1));
+  transition: transform .68s cubic-bezier(.22, 1, .36, 1), opacity .9s ease, box-shadow .68s ease;
+  will-change: transform;
+}
+.work-photo-card img { position: absolute; inset: var(--gallery-inset, 28px); display: block; width: calc(100% - var(--gallery-inset, 28px) - var(--gallery-inset, 28px)); height: calc(100% - var(--gallery-inset, 28px) - var(--gallery-inset, 28px)); object-fit: contain; }
+.work-photo-card::after { content: ''; position: absolute; inset: var(--gallery-inset, 28px); background: #fff; opacity: var(--card-veil, 0); pointer-events: none; }
+.work-photo-card:not([data-distance="0"]):not([data-distance="1"]) { opacity: 0; pointer-events: none; }
+.work-photo-carousel.is-entering .work-photo-card { opacity: 0; }
+.work-photo-card.is-wrapping { opacity: 0; transition: none; }
+.work-photo-card[data-distance="0"] { cursor: default; }
+.work-photo-card:focus-visible { outline: 3px solid #a64045; outline-offset: 4px; }
+
+.work-puzzle-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: #777078;
+  font-size: 14px;
+}
+
+.work-puzzle-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.work-puzzle-footer button {
+  padding: 7px 16px;
+  border: 1px solid #bda9b4;
+  border-radius: 999px;
+  background: #fff;
+  color: #683b56;
+  cursor: pointer;
+  font: 14px 'Songti SC', 'STSong', 'SimSun', serif;
+}
+
+.work-puzzle-footer button[hidden] { display: none; }
+.work-puzzle-footer button:focus-visible { outline: 2px solid #b93238; outline-offset: 3px; }
+
+@media (max-width: 620px) {
+  .work-puzzle-hanger { width: 82px; height: 104px; }
+  .work-puzzle-hanger::before { height: 30px; }
+  .work-puzzle-piece { top: 24px; left: 6px; width: 70px; height: 70px; }
+  .work-puzzle { padding-bottom: 70px; }
+  .work-flower-meaning { font-size: 20px; }
+  .work-music-toggle { position: static; margin-top: 18px; }
+  .work-puzzle-stage { height: 1080px; }
+  .work-puzzle-stage.is-gallery { height: var(--gallery-stage-height, 680px); }
+  .work-puzzle-board { top: 400px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-puzzle-hanger, .work-puzzle-board, .work-photo-card { transition: none; }
+  .work-scatter-piece.is-scattering { transition: none; }
+  .work-puzzle-board.is-flashing canvas { animation: none; }
+  .work-flower-typed::after { animation: none; }
+}

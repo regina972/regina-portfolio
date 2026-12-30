@@ -4,11 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About me · Regina</title>
-  <link rel="stylesheet" href="nav.css?v=2">
-  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="star.css?v=1">
+  <link rel="stylesheet" href="about.css?v=7">
   <script src="nav.js" defer></script>
+  <script src="star.js?v=1" defer></script>
+  <script src="about.js?v=7" defer></script>
 </head>
-<body>
+<body class="about-page">
   <nav class="site-nav" aria-label="主导航">
     <a class="site-nav-home" href="index.html" aria-label="Regina 首页">Regina</a>
     <a href="about.html" aria-current="page">about me</a>
@@ -16,9 +19,57 @@
     <a href="work.html">work</a>
     <a href="anything-1.html" data-anything>anything</a>
   </nav>
-  <main class="page-shell blank-page">
-    <p class="page-eyebrow">Regina</p>
-    <h1>About me</h1>
+  <main class="about-main">
+    <h1 class="visually-hidden">About me — 蒋钧茹 Regina</h1>
+    <div class="about-artwork-scroll">
+      <div class="about-artwork">
+        <img src="自我介绍.png" width="1920" height="1248" alt="蒋钧茹 Regina 的自我介绍海报：同济大学机械（交互设计）硕士，东华大学产品设计本科。关注视觉、产品、品牌、运营、交互与文创设计。下方五线谱的音符可以点击发声。">
+        <a class="about-email-hotspot" href="mailto:a18821235358@163.com" aria-label="发邮件给 Regina：a18821235358@163.com"></a>
+        <button class="about-sound-hotspot about-hotspot-title-about" type="button" aria-label="About 字样"></button>
+        <button class="about-sound-hotspot about-hotspot-title-me" type="button" aria-label="Me 字样"></button>
+        <button class="about-sound-hotspot about-hotspot-star-one" type="button" aria-label="照片上的蓝色星星一"></button>
+        <button class="about-sound-hotspot about-hotspot-star-two" type="button" aria-label="照片上的蓝色星星二"></button>
+        <button class="about-sound-hotspot about-hotspot-pin-one" type="button" aria-label="照片上的蓝色纽扣一"></button>
+        <button class="about-sound-hotspot about-hotspot-pin-two" type="button" aria-label="照片上的蓝色纽扣二"></button>
+        <button class="about-sound-hotspot about-hotspot-orb" type="button" aria-label="蓝色圆形装饰"></button>
+        <button class="about-sound-hotspot about-hotspot-info" type="button" aria-label="个人信息标签"></button>
+        <button class="about-sound-hotspot about-hotspot-constellation" type="button" aria-label="蓝色星座装饰"></button>
+        <button class="about-sound-hotspot about-hotspot-name" type="button" aria-label="蒋钧茹 Regina 姓名"></button>
+        <button class="about-sound-hotspot about-hotspot-bars" type="button" aria-label="姓名下方的蓝色装饰"></button>
+        <button class="about-sound-hotspot about-hotspot-timeline-dot" type="button" aria-label="教育经历时间线圆点"></button>
+        <button class="about-sound-hotspot about-hotspot-tongji" type="button" aria-label="同济大学教育经历"></button>
+        <button class="about-sound-hotspot about-hotspot-donghua" type="button" aria-label="东华大学教育经历"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-visual" type="button" aria-label="视觉设计" title="视觉设计"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-product" type="button" aria-label="产品设计" title="产品设计"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-brand" type="button" aria-label="品牌设计" title="品牌设计"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-operations" type="button" aria-label="运营设计" title="运营设计"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-interaction" type="button" aria-label="交互设计" title="交互设计"></button>
+        <button class="about-sound-hotspot about-skill-button about-skill-creative" type="button" aria-label="文创设计" title="文创设计"></button>
+        <div class="about-music-rail" role="region" tabindex="0" aria-label="音符轨道" aria-describedby="about-music-instructions">
+          <div class="about-music-track"></div>
+        </div>
+        <div class="about-music-controls about-music-controls-art" aria-label="音符录制操作">
+          <button class="about-play" type="button" aria-label="播放刚才弹奏的音符"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L21 12 L7 20 Z"/></svg></button>
+          <button class="about-clear" type="button" aria-label="清空刚才弹奏的音符"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p class="visually-hidden" id="about-music-instructions">鼠标靠近轨道左右边缘可缓慢滚动；触屏左右滑动；方向键也可切换八度。</p>
+    <div class="about-music-controls about-music-controls-mobile" aria-label="音符录制操作">
+      <button class="about-play" type="button" aria-label="播放刚才弹奏的音符"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L21 12 L7 20 Z"/></svg></button>
+      <button class="about-clear" type="button" aria-label="清空刚才弹奏的音符"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19"/></svg></button>
+    </div>
+    <div class="about-solfege" aria-label="七个音符">
+      <button type="button" data-note-index="0">do</button><button type="button" data-note-index="1">re</button><button type="button" data-note-index="2">mi</button><button type="button" data-note-index="3">fa</button><button type="button" data-note-index="4">sol</button><button type="button" data-note-index="5">la</button><button type="button" data-note-index="6">si</button>
+    </div>
+    <p class="visually-hidden" id="about-audio-status" aria-live="polite"></p>
+    <section class="about-mobile-details" aria-label="个人信息">
+      <h2>蒋钧茹 <span>REGINA</span></h2>
+      <p>同济大学 · 机械（交互设计）硕士<br>东华大学 · 产品设计本科</p>
+      <p>视觉设计 · 产品设计 · 品牌设计<br>运营设计 · 交互设计 · 文创设计</p>
+      <a href="mailto:a18821235358@163.com">a18821235358@163.com</a>
+    </section>
   </main>
+  <div id="cursor-star" class="cursor-star" aria-hidden="true"></div>
 </body>
 </html>

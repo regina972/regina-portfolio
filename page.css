@@ -13,7 +13,8 @@ body {
 body.work-page-body { background: #fff; }
 body.camera-page-body { background: #fff; }
 
-body.jobs-page-body { position: relative; }
+body.jobs-page-body { position: relative; background: #fdfbf7; transition: background-color 2.2s ease; }
+body.jobs-page-body.is-train-intro { background: #fff; }
 
 body.jobs-page-body::before {
   content: '';
@@ -21,14 +22,145 @@ body.jobs-page-body::before {
   inset: 0;
   z-index: 0;
   background: url('阿里云实习背景.png') center top / 100% auto repeat-y;
-  opacity: var(--background-opacity, 0);
+  opacity: var(--aliyun-background-opacity, 0);
   pointer-events: none;
 }
+
+.jobs-dewu-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--dewu-background-opacity, 0);
+  pointer-events: none;
+}
+
+.jobs-dewu-collage {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+
+.jobs-dewu-collage .dewu-tile {
+  position: absolute;
+  display: block;
+  border: clamp(6px, 1vw, 14px) solid #fff;
+  background: #f3f3f3;
+  box-shadow: 0 12px 32px rgba(30, 32, 37, .18);
+  object-fit: cover;
+}
+
+.dewu-tile-a { top: -4%; left: -5%; width: 60%; height: 38%; object-position: 26% 10%; transform: rotate(-3deg); }
+.dewu-tile-b { top: -1%; right: -8%; width: 57%; height: 23%; object-position: 18% 50%; transform: rotate(3deg); }
+.dewu-tile-c { top: 19%; right: 2%; width: 45%; height: 25%; object-position: 78% 50%; transform: rotate(-4deg); }
+.dewu-tile-d { top: 34%; left: 22%; width: 50%; height: 34%; object-position: 82% 76%; transform: rotate(4deg); }
+.dewu-tile-e { top: 47%; left: -7%; width: 47%; height: 24%; object-position: 83% 50%; transform: rotate(-2.5deg); }
+.dewu-tile-f { top: 56%; right: -8%; width: 59%; height: 25%; object-position: 18% 50%; transform: rotate(2.5deg); }
+.dewu-tile-g { top: 72%; left: -6%; width: 46%; height: 31%; object-position: 25% 88%; transform: rotate(-3.5deg); }
+.dewu-tile-h { top: 80%; left: 31%; width: 48%; height: 22%; object-position: 50% 50%; transform: rotate(4deg); }
+.dewu-tile-i { top: 82%; right: -8%; width: 36%; height: 25%; object-position: 87% 50%; transform: rotate(-2deg); }
+
+.jobs-didi-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--didi-background-opacity, 0);
+  pointer-events: none;
+}
+
+.jobs-didi-collage {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+
+.jobs-didi-collage .didi-tile {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  border: clamp(6px, 1vw, 14px) solid #fff;
+  background: #f7f5f3;
+  box-shadow: 0 15px 38px rgba(34, 27, 24, .2);
+}
+
+.didi-tile-a { top: -5%; left: 12%; width: 86%; height: 38%; object-position: 49% 12%; transform: rotate(-2deg); }
+.didi-tile-b { top: 17%; left: -8%; width: 39%; height: 54%; object-position: center 5%; transform: rotate(3deg); }
+.didi-tile-c { top: 19%; right: -8%; width: 38%; height: 53%; object-position: center 30%; transform: rotate(-3deg); }
+.didi-tile-d { top: 42%; left: 26%; width: 52%; height: 30%; object-position: 53% 85%; transform: rotate(2deg); }
+.didi-tile-e { top: 72%; left: -5%; width: 40%; height: 37%; object-position: center 72%; transform: rotate(-2.5deg); }
+.didi-tile-f { top: 74%; right: -6%; width: 71%; height: 31%; object-position: 62% 69%; transform: rotate(2.5deg); }
+
+.jobs-tencent-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--tencent-background-opacity, 0);
+  pointer-events: none;
+}
+
+.jobs-background-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(8, 11, 19, .55);
+  transition: opacity 1.05s ease;
+  pointer-events: none;
+}
+
+.jobs-page-body.is-train-intro .jobs-background-shade { opacity: 0; }
+.jobs-intro-wash { position: absolute; inset: 0; z-index: 0; background: #fff; opacity: 0; pointer-events: none; }
+.jobs-page-body.is-train-intro .jobs-intro-wash { opacity: 1; }
+.jobs-page-body.is-first-arrival .jobs-intro-wash { animation: jobs-wash-away 2.8s ease-in-out both; }
+@keyframes jobs-wash-away { from { opacity: 1; } to { opacity: 0; } }
+
+.jobs-tencent-collage {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+
+.jobs-tencent-collage .tencent-tile {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  border: clamp(6px, 1vw, 14px) solid #fff;
+  background: #1c2537;
+  box-shadow: 0 15px 38px rgba(16, 24, 41, .24);
+}
+
+.tencent-tile-a { top: -5%; left: -4%; width: 88%; height: 44%; object-position: 52% 22%; transform: rotate(-2deg); }
+.tencent-tile-b { top: 18%; right: -10%; width: 52%; height: 35%; object-position: 56% 15%; transform: rotate(3deg); }
+.tencent-tile-c { top: 52%; left: -7%; width: 78%; height: 39%; object-position: 46% 72%; transform: rotate(2deg); }
+.tencent-tile-d { top: 72%; right: -10%; width: 52%; height: 34%; object-position: 78% 48%; transform: rotate(-3deg); }
 
 .jobs-page-body .page-shell {
   position: relative;
   z-index: 1;
 }
+
+.jobs-page-body .site-nav a { color: #f6f2f8; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); transition: color 2.2s ease, text-shadow 2.2s ease; }
+.jobs-page-body .site-nav a:hover,
+.jobs-page-body .site-nav a[aria-current="page"] { color: #d9b8ff; }
+.jobs-page .page-eyebrow { color: #e2d8e9; transition: color 2.2s ease; }
+.jobs-page .train-rail { background: #bfc2cf; box-shadow: 0 8px 0 #747b8e; }
+.jobs-page .train-rail::after { background: repeating-linear-gradient(90deg, #a4a9ba 0 16px, transparent 16px 43px); }
+.jobs-page .train-stops::before { background: rgba(238, 230, 244, .55); }
+.jobs-page .train-stop { color: #e5e0ed; }
+.jobs-page .train-stop::before { border-color: #d4cddd; background: #202637; }
+.jobs-page .train-stop[aria-selected="true"] { color: #e5c9ff; }
+.jobs-page .train-stop.is-pending { color: #ffc2cc; }
+.jobs-page-body.is-train-intro .site-nav a,
+.jobs-page-body.is-train-intro .site-nav a[aria-current="page"] { color: #251e2c; text-shadow: none; }
+.jobs-page-body.is-train-intro .page-eyebrow { color: #251e2c; }
+.jobs-page-body.is-train-intro .train-stop { color: #615966; }
+.jobs-page-body.is-train-intro .train-stop::before { border-color: #b6aab3; background: #fff; }
+.jobs-page-body.is-train-intro .train-vehicle { transform: translateX(-100%); }
+.jobs-page-body.is-train-intro .experience-list { opacity: 0; visibility: hidden; }
+.jobs-page-body.is-first-arrival .experience-list { animation: jobs-info-appear 2.6s ease-out both; }
+@keyframes jobs-info-appear { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes jobs-info-fade { from { opacity: 0; } to { opacity: 1; } }
 
 .page-shell {
   width: min(1120px, calc(100% - 48px));
@@ -65,9 +197,48 @@ h1 {
 
 .work-hanging-camera {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: 520px;
 }
+
+.work-cat-coin {
+  position: absolute;
+  z-index: 2;
+  width: var(--coin-size, 100px);
+  height: var(--coin-size, 100px);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  touch-action: none;
+}
+.work-cat-coin:active { cursor: grabbing; }
+.work-cat-coin:focus-visible { outline: 2px solid #b58b37; outline-offset: 5px; border-radius: 50%; }
+
+.work-cat-coin img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--coin-size, 100px);
+  object-fit: cover;
+  -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 58%, transparent 59%), radial-gradient(circle at 50% 7%, #000 5%, transparent 6%);
+  mask-image: radial-gradient(circle at 50% 52%, #000 58%, transparent 59%), radial-gradient(circle at 50% 7%, #000 5%, transparent 6%);
+  filter: drop-shadow(0 5px 8px rgba(70, 48, 12, .18));
+  pointer-events: none;
+}
+
+.work-puzzle.is-content-exiting,
+.work-cat-panel.is-content-exiting { opacity: 0; transform: translateX(-70px); transition: opacity .43s ease, transform .43s ease; }
+.work-puzzle.is-content-entering,
+.work-cat-panel.is-content-entering { animation: work-content-enter .5s ease both; }
+@keyframes work-content-enter { from { opacity: 0; transform: translateX(45px); } to { opacity: 1; transform: translateX(0); } }
+.work-cat-panel { display: flex; align-items: center; justify-content: center; width: min(960px, calc(100% - 48px)); min-height: max(420px, calc(100vh - 520px)); margin: 0 auto; padding: 40px 0 120px; text-align: center; }
+.work-cat-panel[hidden] { display: none; }
+.work-cat-link { position: relative; top: -72px; display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 166px; height: 36px; padding: 8px 18px; border: 0; border-radius: 200px; background: #ec4444; color: #fff; font: 400 15px/20px 'Songti SC', 'STSong', 'SimSun', serif; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
+.work-cat-link:hover { background: #d83a3a; transform: translateY(-2px); }
+.work-cat-link:focus-visible { outline: 2px solid #b93238; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .work-puzzle.is-content-entering, .work-cat-panel.is-content-entering { animation: none; } }
 
 .work-cord {
   position: absolute;
@@ -86,6 +257,7 @@ h1 {
   stroke-linecap: round;
   pointer-events: none;
 }
+
 
 .work-cord-hit {
   stroke: rgba(0, 0, 0, .001);
@@ -308,8 +480,34 @@ h1 {
   background: rgba(255, 255, 255, .8);
 }
 
-#experience-2 {
+#experience-1, #experience-2, #experience-3, #experience-4 {
   background: #fff;
+}
+
+#experience-1 { --experience-highlight-color: #c8f0e8; }
+#experience-2 { --experience-highlight-color: #e7dcff; }
+#experience-3 { --experience-highlight-color: #ffe1c7; }
+#experience-4 { --experience-highlight-color: #d7e7ff; }
+
+@media (max-width: 620px) {
+  .tencent-tile-a { left: -28%; width: 150%; height: 31%; }
+  .tencent-tile-b { top: 27%; right: -25%; width: 108%; height: 27%; }
+  .tencent-tile-c { top: 53%; left: -27%; width: 133%; height: 28%; }
+  .tencent-tile-d { top: 77%; right: -28%; width: 109%; height: 27%; }
+  .didi-tile-a { left: -15%; width: 135%; height: 27%; }
+  .didi-tile-b { top: 20%; left: -17%; width: 72%; height: 42%; }
+  .didi-tile-c { top: 26%; right: -22%; width: 69%; height: 42%; }
+  .didi-tile-d { top: 59%; left: 7%; width: 110%; height: 22%; }
+  .didi-tile-e { top: 77%; left: -22%; width: 75%; height: 28%; }
+  .didi-tile-f { top: 83%; right: -18%; width: 98%; height: 21%; }
+  .dewu-tile-a { width: 90%; height: 27%; }
+  .dewu-tile-b { top: 12%; width: 85%; height: 16%; }
+  .dewu-tile-c { top: 26%; width: 80%; height: 17%; }
+  .dewu-tile-d { top: 41%; left: 0; width: 88%; height: 26%; }
+  .dewu-tile-e { top: 59%; width: 84%; height: 16%; }
+  .dewu-tile-f { top: 71%; width: 87%; height: 18%; }
+  .dewu-tile-g { top: 85%; width: 86%; height: 19%; }
+  .dewu-tile-h, .dewu-tile-i { display: none !important; }
 }
 
 .experience-header {
@@ -326,10 +524,43 @@ h1 {
 }
 
 .experience-title-row {
+  position: relative;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px 16px;
+  min-height: 82px;
+  isolation: isolate;
+}
+
+.experience-logo {
+  position: absolute;
+  top: -5px;
+  left: -6px;
+  z-index: 0;
+  display: block;
+  width: clamp(210px, 26vw, 300px);
+  height: 96px;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: multiply;
+  opacity: .055;
+  pointer-events: none;
+}
+
+#experience-2 .experience-logo { opacity: .07; }
+#experience-3 .experience-logo { opacity: .075; }
+
+.experience-title-row h2,
+.experience-title-row .experience-document { position: relative; z-index: 1; }
+
+.experience-highlight {
+  padding: 0 .08em;
+  background: linear-gradient(transparent 48%, var(--experience-highlight-color, #eee0ff) 48%);
+  color: inherit;
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .experience-role {
@@ -426,6 +657,8 @@ h1 {
 .anything-index { color: #ad98b2; font-size: 18px; }
 
 @media (max-width: 720px) {
+  .experience-title-row { min-height: 72px; }
+  .experience-logo { width: 220px; height: 78px; }
   .page-shell { width: min(100% - 32px, 520px); padding-top: 110px; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .train-stage { height: 150px; }
@@ -437,4 +670,7 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .train-stop::before { transition: none; }
   .experience-card.is-entering { animation: none; }
+  body.jobs-page-body, .jobs-background-shade,
+  .jobs-page-body .site-nav a, .jobs-page .page-eyebrow { transition: none; }
+  .jobs-page-body.is-first-arrival .experience-list { animation-name: jobs-info-fade; }
 }

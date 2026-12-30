@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于小猫 · Regina</title>
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="page.css?v=24">
+  <style>
+    body { background: #fffdf9; }
+    .cat-page { width: min(960px, calc(100% - 48px)); margin: 0 auto; padding: 150px 0 100px; animation: cat-arrive .65s ease both; }
+    .cat-page .eyebrow { color: #a88146; font: 12px/1.5 Arial, sans-serif; letter-spacing: .28em; }
+    .cat-page h1 { margin: 14px 0 18px; font-size: clamp(44px, 7vw, 76px); font-weight: 400; }
+    .cat-page p { color: #6b5d53; font-size: 18px; line-height: 1.9; }
+    .cat-portrait { display: block; width: min(420px, 70vw); margin: 40px auto; -webkit-mask-image: radial-gradient(circle at 50% 52%, #000 58%, transparent 59%), radial-gradient(circle at 50% 7%, #000 5%, transparent 6%); mask-image: radial-gradient(circle at 50% 52%, #000 58%, transparent 59%), radial-gradient(circle at 50% 7%, #000 5%, transparent 6%); filter: drop-shadow(0 15px 28px rgba(151, 105, 35, .18)); }
+    .cat-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 52px; }
+    .cat-notes article { min-height: 136px; padding: 24px; border: 1px solid #e6d9c6; border-radius: 18px; background: #fff; }
+    .cat-notes h2 { margin: 0 0 12px; color: #7d603e; font-size: 23px; font-weight: 400; }
+    .cat-notes p { margin: 0; font-size: 15px; }
+    @keyframes cat-arrive { from { opacity: 0; transform: translateX(55px); } to { opacity: 1; transform: translateX(0); } }
+    @media (max-width: 700px) { .cat-notes { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .cat-page { animation: none; } }
+  </style>
+</head>
+<body>
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-nav-home" href="index.html">Regina</a>
+    <a href="about.html">about me</a>
+    <a href="jobs.html">工作</a>
+    <a href="work.html">work</a>
+    <a href="anything-1.html" data-anything>anything</a>
+  </nav>
+  <main class="cat-page">
+    <span class="eyebrow">THE LITTLE CAT / 01</span>
+    <h1>关于小猫</h1>
+    <p>这枚金币背后的小猫故事，会在这里慢慢展开。</p>
+    <img class="cat-portrait" src="小猫金币.png" alt="金色的小猫头像金币">
+    <div class="cat-notes">
+      <article><h2>名字</h2><p>等待填写</p></article>
+      <article><h2>故事</h2><p>等待填写</p></article>
+      <article><h2>日常</h2><p>等待填写</p></article>
+    </div>
+  </main>
+  <script src="nav.js" defer></script>
+</body>
+</html>

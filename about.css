@@ -1,0 +1,93 @@
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #030713; }
+body.about-page { min-height: 100vh; margin: 0; background: #030713; color: #f4f7ff; }
+.about-page .site-nav a { color: #f4f7ff; text-shadow: 0 1px 8px #030713; }
+.about-page .site-nav a:hover,
+.about-page .site-nav a[aria-current="page"] { color: #70a9ff; }
+.about-page .site-nav a:focus-visible { outline-color: #70a9ff; }
+.about-page .cursor-star::before { background: #c6ddff; filter: drop-shadow(0 0 5px #82b5ff) drop-shadow(0 0 12px #467de2); }
+.about-page .cursor-star::after { background: #f3f8ff; box-shadow: 0 0 7px 3px rgba(138, 186, 255, .82), 0 0 20px 7px rgba(76, 130, 239, .5); }
+.about-main { padding-top: 65px; }
+.about-artwork-scroll { width: 100%; overflow-x: auto; scrollbar-width: none; }
+.about-artwork-scroll::-webkit-scrollbar { display: none; }
+.about-artwork { position: relative; width: min(100%, 1920px); margin: 0 auto; }
+.about-artwork img { display: block; width: 100%; height: auto; }
+.about-email-hotspot { position: absolute; top: 4%; right: 3%; width: 23%; height: 7%; }
+.about-email-hotspot:focus-visible { outline: 2px solid #70a9ff; outline-offset: 3px; }
+.about-sound-hotspot { position: absolute; z-index: 3; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.about-sound-hotspot::after { content: ''; position: absolute; left: var(--sound-x, 50%); top: var(--sound-y, 50%); width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle, rgba(230, 242, 255, .9) 0%, rgba(110, 169, 255, .65) 15%, rgba(77, 135, 255, .2) 40%, transparent 70%); opacity: 0; transform: translate(-50%, -50%) scale(.45); pointer-events: none; }
+.about-sound-hotspot.is-sounding::after { animation: about-hotspot-flash .45s ease-out both; }
+.about-sound-hotspot:focus-visible { outline: 2px solid #8cb6ff; outline-offset: 3px; }
+@keyframes about-hotspot-flash { 18% { opacity: 1; transform: translate(-50%, -50%) scale(.75); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); } }
+.about-hotspot-title-about { left: 8%; top: 15%; width: 20%; height: 12%; }
+.about-hotspot-title-me { left: 29%; top: 15%; width: 10%; height: 12%; }
+.about-hotspot-star-one { left: 20.5%; top: 34.5%; width: 8%; height: 12%; }
+.about-hotspot-star-two { left: 35.5%; top: 52%; width: 9%; height: 12%; }
+.about-hotspot-pin-one { left: 27%; top: 59%; width: 3%; height: 4%; }
+.about-hotspot-pin-two { left: 27%; top: 72.5%; width: 3%; height: 4%; }
+.about-hotspot-orb { left: 54%; top: 27%; width: 8%; height: 4.5%; }
+.about-hotspot-info { left: 54%; top: 31.5%; width: 8.7%; height: 3.5%; }
+.about-hotspot-constellation { left: 63.3%; top: 28.7%; width: 11.2%; height: 6.6%; }
+.about-hotspot-name { left: 54%; top: 36.6%; width: 18%; height: 4.4%; }
+.about-hotspot-bars { left: 54.3%; top: 41%; width: 8%; height: 2%; }
+.about-hotspot-timeline-dot { left: 56%; top: 45%; width: 3%; height: 3%; }
+.about-hotspot-tongji { left: 58.7%; top: 46%; width: 25.8%; height: 5%; }
+.about-hotspot-donghua { left: 58.2%; top: 53.2%; width: 21%; height: 6%; }
+.about-skill-button { width: 8.4%; height: 4.1%; }
+.about-skill-visual { left: 54.74%; top: 67.07%; }
+.about-skill-product { left: 64.69%; top: 67.07%; }
+.about-skill-brand { left: 74.69%; top: 67.07%; }
+.about-skill-operations { left: 54.74%; top: 73.4%; }
+.about-skill-interaction { left: 64.69%; top: 73.4%; }
+.about-skill-creative { left: 74.64%; top: 73.4%; }
+.about-music-rail { position: absolute; z-index: 2; left: 54%; top: 83.73%; width: 46%; height: 16.27%; overflow-x: auto; overflow-y: hidden; background: #050b18; scrollbar-width: none; touch-action: pan-x; cursor: ew-resize; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 92%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 92%, transparent 100%); }
+.about-music-rail::-webkit-scrollbar { display: none; }
+.about-music-rail:focus-visible { outline: 2px solid #70a9ff; outline-offset: -2px; }
+.about-music-track { display: flex; width: 300%; height: 100%; }
+.about-music-octave { position: relative; flex: 0 0 33.333333%; height: 100%; background: url('自我介绍-音符轨道.png') center / 100% 100% no-repeat; }
+.about-music-octave::after { content: ''; position: absolute; inset: 0; box-shadow: inset 10px 0 22px rgba(3, 7, 19, .25), inset -10px 0 22px rgba(3, 7, 19, .25); pointer-events: none; }
+.about-added-note { position: absolute; left: 68.3%; top: 40.4%; width: 5.4%; height: 34.5%; overflow: visible; opacity: .55; pointer-events: none; }
+.about-note { position: absolute; z-index: 2; width: 5%; height: 40%; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transform: translate(-50%, -50%); touch-action: manipulation; }
+.about-note::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; background: radial-gradient(circle, rgba(155, 195, 255, 1), rgba(94, 152, 255, .5) 35%, transparent 72%); opacity: 0; pointer-events: none; }
+.about-note:hover::after { opacity: .4; }
+.about-note.is-playing::after { animation: about-note-flash .75s ease-out both; }
+@keyframes about-note-flash { 0% { opacity: 0; transform: scale(.6); } 18% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.65); } }
+.about-note:focus-visible { outline: 2px solid #70a9ff; outline-offset: 3px; }
+.about-note[data-note-index="0"] { left: 8.3%; top: 49%; }
+.about-note[data-note-index="1"] { left: 22.5%; top: 35%; }
+.about-note[data-note-index="2"] { left: 38%; top: 48%; }
+.about-note[data-note-index="3"] { left: 43.5%; top: 68%; }
+.about-note[data-note-index="4"] { left: 68.3%; top: 58%; }
+.about-note[data-note-index="5"] { left: 82%; top: 48%; width: 3%; }
+.about-note[data-note-index="6"] { left: 85%; top: 52%; width: 3%; }
+.about-music-controls { display: flex; align-items: center; gap: 10px; }
+.about-music-controls-art { position: absolute; z-index: 3; top: 78%; right: 4%; }
+.about-music-controls-mobile { display: none; }
+.about-music-controls button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: #7289ae; cursor: pointer; transition: color .2s ease, filter .2s ease, transform .2s ease; }
+.about-music-controls button:hover { color: #a9c2e9; transform: translateY(-1px); }
+.about-music-controls button:focus-visible { outline: 2px solid #70a9ff; outline-offset: 3px; }
+.about-music-controls button.is-playing { color: #a7c5fb; filter: drop-shadow(0 0 5px rgba(110, 159, 239, .5)); }
+.about-music-controls button.has-recording::after { content: ''; position: absolute; top: 3px; right: 2px; width: 3px; height: 3px; border-radius: 50%; background: #748fc4; }
+.about-music-controls svg { width: 15px; height: 15px; overflow: visible; }
+.about-play svg path { fill: currentColor; }
+.about-clear svg path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.about-solfege { display: none; }
+.about-mobile-details { display: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 700px) {
+  .about-main { padding-top: 72px; }
+  .about-artwork { width: 760px; margin: 0; }
+  .about-email-hotspot { display: none; }
+  .about-music-controls-art { display: none; }
+  .about-music-controls-mobile { display: flex; justify-content: flex-end; margin: 12px 16px 0; }
+  .about-music-controls button { width: 44px; height: 44px; }
+  .about-music-controls svg { width: 17px; height: 17px; }
+  .about-solfege { display: flex; justify-content: space-between; gap: 4px; margin: 12px 16px 0; }
+  .about-solfege button { flex: 1; min-width: 0; min-height: 44px; border: 1px solid #3c68b8; border-radius: 20px; background: #0b1d39; color: #d9e8ff; font: 15px 'Songti SC', 'STSong', 'SimSun', serif; }
+  .about-solfege button.is-playing { background: #477dde; color: #fff; box-shadow: 0 0 18px #477dde; }
+  .about-mobile-details { display: block; padding: 26px 24px 48px; font: 17px/1.8 'Songti SC', 'STSong', 'SimSun', serif; }
+  .about-mobile-details h2 { margin: 0 0 12px; font-size: 26px; font-weight: 400; }
+  .about-mobile-details h2 span { font-size: 19px; }
+  .about-mobile-details p { margin: 0 0 16px; }
+  .about-mobile-details a { color: #86b7ff; }
+}
