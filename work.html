@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · Regina</title>
   <link rel="stylesheet" href="nav.css?v=3">
-  <link rel="stylesheet" href="page.css?v=32">
+  <link rel="stylesheet" href="page.css?v=33">
   <link rel="stylesheet" href="puzzle.css?v=20">
   <script src="nav.js" defer></script>
-  <script src="work.js?v=20" defer></script>
+  <script src="work.js?v=21" defer></script>
   <script src="puzzle.js?v=19" defer></script>
 </head>
 <body class="work-page-body">
@@ -20,6 +20,7 @@
     <a href="anything-1.html" data-anything>anything</a>
   </nav>
   <main class="work-empty" aria-label="作品集">
+    <div class="work-hanging-viewport" tabindex="0" aria-label="悬挂作品，可左右滑动查看全部挂件">
     <div class="work-hanging-camera">
       <svg class="work-cord" viewBox="0 0 1200 420" preserveAspectRatio="none" role="group" aria-label="可拖动的绳线与相机">
         <path class="work-cord-line" d="M -20 30 C 120 24 184 41 284 70 C 408 109 485 159 600 159 C 715 159 792 109 916 70 C 1016 41 1080 24 1220 30" />
@@ -27,11 +28,17 @@
         <image class="work-camera-icon" href="悬挂相机-黑红.png" x="523" y="136" width="152" height="114" role="button" tabindex="0" aria-label="双击进入拍照页面；左右拖动沿线滑动，上下拖动拉扯绳线" />
       </svg>
       <div class="work-cat-coin" role="button" tabindex="0" aria-label="拖动小猫金币到中间，切换下方内容"><img src="小猫金币.png" alt=""></div>
+      <div class="work-charm" data-charm="pen" role="button" tabindex="0" aria-label="拖动钢笔挂饰"><span class="work-charm-art"><img src="charm-pen.png" alt=""></span></div>
+      <div class="work-charm" data-charm="violin" role="button" tabindex="0" aria-label="拖动小提琴挂饰"><span class="work-charm-art"><img src="charm-violin.png" alt=""></span></div>
+      <div class="work-charm" data-charm="brush" role="button" tabindex="0" aria-label="拖动木柄挂刷"><span class="work-charm-art"><img src="charm-brush.png" alt=""></span></div>
+      <div class="work-charm" data-charm="notebook" role="button" tabindex="0" aria-label="拖动迷你笔记本挂件"><span class="work-charm-art"><img src="charm-notebook.png" alt=""></span></div>
+      <div class="work-charm" data-charm="paintbrush" role="button" tabindex="0" aria-label="拖动画笔吊坠"><span class="work-charm-art"><img src="charm-paintbrush.png" alt=""></span></div>
       <div class="work-puzzle-hanger" id="work-puzzle-hanger">
         <button class="work-puzzle-piece" id="work-puzzle-piece" type="button" aria-label="拖动拼图到照片缺口">
           <canvas id="work-puzzle-piece-canvas" width="176" height="176" aria-hidden="true"></canvas>
         </button>
       </div>
+    </div>
     </div>
     <section class="work-puzzle" aria-label="摄影作品拼图与相册">
       <div class="work-puzzle-heading"><span>PHOTOGRAPHY / 01</span><h1>摄影作品</h1><button class="work-flower-meaning" id="work-flower-meaning" type="button" aria-pressed="false">鸢尾花的花语</button></div>

@@ -1,10 +1,12 @@
 (() => {
   const scene = document.querySelector('.work-hanging-camera');
+  const viewport = scene?.closest('.work-hanging-viewport');
   const svg = scene?.querySelector('.work-cord');
   const line = scene?.querySelector('.work-cord-line');
   const hit = scene?.querySelector('.work-cord-hit');
   const camera = scene?.querySelector('.work-camera-icon');
   const catCoin = scene?.querySelector('.work-cat-coin');
+  const charmElements = [...(scene?.querySelectorAll('.work-charm') || [])];
   const puzzleHanger = scene?.querySelector('#work-puzzle-hanger');
   const photoSection = document.querySelector('.work-puzzle');
   const catSection = document.querySelector('#work-cat-panel');
@@ -34,6 +36,24 @@
   let cameraCollisionArmedUntil = 0;
   let coinAt = segments * .82;
   let displayTarget = 'photo';
+  const charmSpecs = {
+    pen: { source: [724, 2172], crop: [243, 68, 482, 2058], home: .10 },
+    violin: { source: [1024, 1536], crop: [261, 49, 749, 1456], home: .23 },
+    brush: { source: [1024, 1536], crop: [291, 139, 731, 1343], home: .36 },
+    notebook: { source: [1199, 1312], crop: [207, 67, 989, 1139], home: .64 },
+    paintbrush: { source: [724, 2172], crop: [286, 81, 440, 2073], home: .77 }
+  };
+  const charms = charmElements.map(element => ({
+    element,
+    image: element.querySelector('img'),
+    spec: charmSpecs[element.dataset.charm],
+    at: 0,
+    velocity: 0,
+    drag: null,
+    tilt: 0,
+    width: 0,
+    height: 0
+  }));
 
   function showContent(next) {
     if (!photoSection || !catSection || next === contentView || switchingContent) return;
@@ -96,6 +116,8 @@
 
   const cameraLoad = index => Math.max(0, 1 - Math.abs(index - cameraAt));
   const coinLoad = index => Math.max(0, 1 - Math.abs(index - coinAt) / 1.6);
+  const charmLoad = index => charms.reduce((load, charm) =>
+    load + Math.max(0, 1 - Math.abs(index - charm.at) / 1.3) * .42, 0);
 
   function draw() {
     if (!points.length) return;
@@ -131,6 +153,15 @@
       catCoin.style.top = `${(72 + coinRing.y + coin.length).toFixed(2)}px`;
       catCoin.style.setProperty('--coin-size', `${coin.size.toFixed(2)}px`);
     }
+    for (const charm of charms) {
+      const ring = sampleRope(charm.at);
+      const node = points[Math.round(charm.at)];
+      const targetTilt = clamp((node.x - node.px) * .8 + charm.velocity * 26, -9, 9);
+      charm.tilt += (targetTilt - charm.tilt) * .12;
+      charm.element.style.left = `${ring.x.toFixed(2)}px`;
+      charm.element.style.top = `${(72 + ring.y - 4).toFixed(2)}px`;
+      charm.element.style.setProperty('--charm-tilt', `${charm.tilt.toFixed(2)}deg`);
+    }
     if (puzzleHanger && !puzzleHanger.classList.contains('is-dragging') && !puzzleHanger.classList.contains('is-fallen')) {
       puzzleHanger.style.left = `${ringX.toFixed(2)}px`;
       puzzleHanger.style.top = `${(72 + ringY + cameraHeight * .75).toFixed(2)}px`;
@@ -160,14 +191,33 @@
     const cameraHeight = cameraWidth * 1086 / 1448;
     const size = cameraHeight * .88;
     coin = { size, length: size * .46 };
+    const charmHeight = clamp(cameraHeight * 1.25, 126, 145);
+    for (const charm of charms) {
+      const { source, crop, home } = charm.spec;
+      const scale = charmHeight / (crop[3] - crop[1]);
+      charm.height = charmHeight;
+      charm.width = (crop[2] - crop[0]) * scale;
+      charm.at = segments * home;
+      charm.velocity = 0;
+      charm.drag = null;
+      charm.tilt = 0;
+      charm.element.style.setProperty('--charm-width', `${charm.width.toFixed(2)}px`);
+      charm.element.style.setProperty('--charm-height', `${charm.height.toFixed(2)}px`);
+      charm.image.style.width = `${(source[0] * scale).toFixed(2)}px`;
+      charm.image.style.height = `${(source[1] * scale).toFixed(2)}px`;
+      charm.image.style.left = `${(-crop[0] * scale).toFixed(2)}px`;
+      charm.image.style.top = `${(-crop[1] * scale).toFixed(2)}px`;
+    }
     scene.classList.remove('is-dragging');
     draw();
+    if (viewport && width > viewport.clientWidth) viewport.scrollLeft = (width - viewport.clientWidth) / 2;
   }
 
   function isFixed(index) {
     return index === 0 || index === segments ||
       (drag?.type === 'rope' || drag?.type === 'camera-pull') && drag.index === index ||
-      coinDrag?.type === 'pull' && coinDrag.index === index;
+      coinDrag?.type === 'pull' && coinDrag.index === index ||
+      charms.some(charm => charm.drag?.type === 'pull' && charm.drag.index === index);
   }
 
   function solve() {
@@ -184,6 +234,11 @@
         points[coinDrag.index].x = coinDrag.x;
         points[coinDrag.index].y = coinDrag.y;
       }
+      for (const charm of charms) {
+        if (charm.drag?.type !== 'pull') continue;
+        points[charm.drag.index].x = charm.drag.x;
+        points[charm.drag.index].y = charm.drag.y;
+      }
       for (let index = 0; index < segments; index++) {
         const a = points[index];
         const b = points[index + 1];
@@ -191,8 +246,8 @@
         const dy = b.y - a.y;
         const distance = Math.hypot(dx, dy) || 1;
         const difference = (distance - lengths[index]) / distance;
-        const weightA = isFixed(index) ? 0 : 1 - cameraLoad(index) * .6 - coinLoad(index) * .42;
-        const weightB = isFixed(index + 1) ? 0 : 1 - cameraLoad(index + 1) * .6 - coinLoad(index + 1) * .42;
+        const weightA = isFixed(index) ? 0 : Math.max(.18, 1 - cameraLoad(index) * .6 - coinLoad(index) * .42 - charmLoad(index) * .35);
+        const weightB = isFixed(index + 1) ? 0 : Math.max(.18, 1 - cameraLoad(index + 1) * .6 - coinLoad(index + 1) * .42 - charmLoad(index + 1) * .35);
         const total = weightA + weightB;
         if (!total) continue;
         a.x += dx * difference * weightA / total;
@@ -203,19 +258,59 @@
     }
   }
 
+  function resolveCollisions(step) {
+    const cameraHeight = cameraWidth * 1086 / 1448;
+    const bodies = [
+      { kind: 'camera', at: cameraAt, velocity: cameraVelocity, radius: cameraWidth * .34, offset: cameraHeight * .3, dragging: !!drag && drag.type !== 'rope' },
+      { kind: 'cat', at: coinAt, velocity: coinVelocity, radius: coin?.size * .48 || 0, offset: coin?.length || 0, dragging: !!coinDrag },
+      ...charms.map(charm => ({ kind: 'charm', charm, at: charm.at, velocity: charm.velocity, radius: Math.max(9, charm.width * .42), offset: charm.height * .42, dragging: !!charm.drag }))
+    ];
+    for (let i = 0; i < bodies.length; i++) {
+      for (let j = i + 1; j < bodies.length; j++) {
+        const a = bodies[i];
+        const b = bodies[j];
+        const pointA = sampleRope(a.at);
+        const pointB = sampleRope(b.at);
+        const dx = pointB.x - pointA.x;
+        const dy = pointB.y + b.offset - pointA.y - a.offset;
+        const distance = Math.hypot(dx, dy * .5) || 1;
+        const minimum = a.radius + b.radius;
+        if (distance >= minimum) continue;
+        if (a.kind === 'camera' && b.kind === 'cat' && displayTarget === 'cat' &&
+            !switchingContent && performance.now() < cameraCollisionArmedUntil) showContent('photo');
+        const direction = dx >= 0 ? 1 : -1;
+        const shift = clamp((minimum - distance) / width * segments * .42, 0, .12) * step;
+        if (!a.dragging) a.at = clamp(a.at - direction * shift, .5, segments - .5);
+        if (!b.dragging) b.at = clamp(b.at + direction * shift, .5, segments - .5);
+        const impulse = clamp((minimum - distance) / minimum * .02, .002, .025) * step;
+        if (!a.dragging) a.velocity = clamp(a.velocity - direction * impulse, -.2, .2);
+        if (!b.dragging) b.velocity = clamp(b.velocity + direction * impulse, -.2, .2);
+      }
+    }
+    cameraAt = bodies[0].at;
+    cameraVelocity = bodies[0].velocity;
+    coinAt = bodies[1].at;
+    coinVelocity = bodies[1].velocity;
+    for (const body of bodies.slice(2)) {
+      body.charm.at = body.at;
+      body.charm.velocity = body.velocity;
+    }
+  }
+
   function animate(now) {
     const step = lastTime ? clamp((now - lastTime) / 16.67, .5, 2) : 1;
     lastTime = now;
     for (let index = 1; index < segments; index++) {
       if ((drag?.type === 'rope' || drag?.type === 'camera-pull') && drag.index === index ||
-          coinDrag?.type === 'pull' && coinDrag.index === index) continue;
+          coinDrag?.type === 'pull' && coinDrag.index === index ||
+          charms.some(charm => charm.drag?.type === 'pull' && charm.drag.index === index)) continue;
       const point = points[index];
       const vx = (point.x - point.px) * .986;
       const vy = (point.y - point.py) * .986;
       point.px = point.x;
       point.py = point.y;
       point.x += vx;
-      point.y += vy + (.34 + cameraLoad(index) * .24 + coinLoad(index) * .42) * step * step;
+      point.y += vy + (.34 + cameraLoad(index) * .24 + coinLoad(index) * .42 + charmLoad(index) * .25) * step * step;
     }
     solve();
     if (coin && !coinDrag) {
@@ -227,24 +322,6 @@
       coinAt = clamp(coinAt + coinVelocity * step, .5, segments - .5);
       if (coinAt === .5 || coinAt === segments - .5) coinVelocity *= -.25;
     }
-    if (coin) {
-      const cameraPoint = sampleRope(cameraAt);
-      const coinPoint = sampleRope(coinAt);
-      const cameraHeight = cameraWidth * 1086 / 1448;
-      const dx = coinPoint.x - cameraPoint.x;
-      const dy = coinPoint.y + coin.length - (cameraPoint.y + cameraHeight * .3);
-      const distance = Math.hypot(dx, dy) || 1;
-      const minimum = coin.size * .48 + cameraWidth * .34;
-      if (distance < minimum) {
-        if (displayTarget === 'cat' && !switchingContent && performance.now() < cameraCollisionArmedUntil) {
-          showContent('photo');
-        }
-        const direction = dx >= 0 ? 1 : -1;
-        cameraVelocity = clamp(cameraVelocity - direction * .018 * step, -.2, .2);
-        if (!coinDrag) coinVelocity = clamp(coinVelocity + direction * .01 * step, -.2, .2);
-        points[Math.round(cameraAt)].px += direction * 1.4;
-      }
-    }
     if (!drag || drag.type === 'rope') {
       const tangent = sampleRope(cameraAt);
       const downhill = tangent.dy / (Math.hypot(tangent.dx, tangent.dy) || 1);
@@ -253,6 +330,16 @@
       cameraAt = clamp(cameraAt + cameraVelocity * step, .5, segments - .5);
       if (cameraAt === .5 || cameraAt === segments - .5) cameraVelocity *= -.25;
     }
+    for (const charm of charms) {
+      if (charm.drag) continue;
+      const tangent = sampleRope(charm.at);
+      const downhill = tangent.dy / (Math.hypot(tangent.dx, tangent.dy) || 1);
+      const parking = (segments * charm.spec.home - charm.at) * .005 * step;
+      charm.velocity = clamp((charm.velocity + downhill * .012 * step + parking) * .973, -.2, .2);
+      charm.at = clamp(charm.at + charm.velocity * step, .5, segments - .5);
+      if (charm.at === .5 || charm.at === segments - .5) charm.velocity *= -.25;
+    }
+    resolveCollisions(step);
     draw();
     requestAnimationFrame(animate);
   }
@@ -460,7 +547,83 @@
       showContent(contentView === 'photo' ? 'cat' : 'photo');
     });
   }
+  for (const charm of charms) {
+    const element = charm.element;
+    element.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !points.length) return;
+      event.preventDefault();
+      const pointer = localPointer(event);
+      const ring = sampleRope(charm.at);
+      charm.drag = {
+        type: 'pending', id: event.pointerId,
+        startX: pointer.x, startY: pointer.y,
+        offsetX: ring.x - pointer.x, offsetY: ring.y - pointer.y
+      };
+      charm.velocity = 0;
+      element.setPointerCapture(event.pointerId);
+    });
+    element.addEventListener('pointermove', event => {
+      const movement = charm.drag;
+      if (!movement || event.pointerId !== movement.id) return;
+      const pointer = localPointer(event);
+      if (movement.type === 'pending') {
+        const dx = pointer.x - movement.startX;
+        const dy = pointer.y - movement.startY;
+        if (Math.hypot(dx, dy) < 5) return;
+        if (Math.abs(dy) > Math.abs(dx) * 1.05) {
+          const index = clamp(Math.round(charm.at), 1, segments - 1);
+          const point = points[index];
+          charm.drag = {
+            type: 'pull', id: event.pointerId, index,
+            offsetX: point.x - movement.startX,
+            offsetY: point.y - movement.startY,
+            x: point.x, y: point.y
+          };
+          charm.at = index;
+        } else charm.drag.type = 'slide';
+      }
+      if (charm.drag.type === 'slide') {
+        const next = nearestRopePosition(pointer.x + charm.drag.offsetX, pointer.y + charm.drag.offsetY);
+        charm.velocity = clamp((next - charm.at) * .08, -.16, .16);
+        charm.at = next;
+      } else if (charm.drag.type === 'pull') {
+        charm.drag.x = clamp(pointer.x + charm.drag.offsetX, -width * .1, width * 1.1);
+        charm.drag.y = clamp(pointer.y + charm.drag.offsetY, -20, ropeHeight + 130);
+        const point = points[charm.drag.index];
+        point.px = charm.drag.x - clamp((charm.drag.x - point.x) * .12, -10, 10);
+        point.py = charm.drag.y - clamp((charm.drag.y - point.y) * .12, -10, 10);
+        point.x = charm.drag.x;
+        point.y = charm.drag.y;
+      }
+      draw();
+    });
+    const release = event => {
+      if (!charm.drag || event.pointerId !== charm.drag.id) return;
+      charm.drag = null;
+      if (element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+    };
+    element.addEventListener('pointerup', release);
+    element.addEventListener('pointercancel', release);
+    element.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        const direction = event.key === 'ArrowLeft' ? -1 : 1;
+        charm.at = clamp(charm.at + direction, .5, segments - .5);
+        charm.velocity = direction * .06;
+        draw();
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === ' ') {
+        event.preventDefault();
+        const point = points[Math.round(charm.at)];
+        point.py += event.key === 'ArrowDown' ? -18 : 18;
+      }
+    });
+  }
   window.addEventListener('resize', resetRope);
+  viewport?.addEventListener('keydown', event => {
+    if (event.target !== viewport || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    viewport.scrollBy({ left: event.key === 'ArrowLeft' ? -120 : 120, behavior: 'smooth' });
+  });
   document.addEventListener('visibilitychange', () => { lastTime = 0; });
 
   resetRope();
