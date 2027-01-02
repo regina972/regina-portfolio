@@ -68,26 +68,6 @@
     height: 0
   }));
 
-  const writingTabs = [...document.querySelectorAll('.work-notebook-tab')];
-  function selectWritingTab(selected) {
-    for (const tab of writingTabs) {
-      const active = tab === selected;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-    }
-  }
-  writingTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectWritingTab(tab));
-    tab.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      const next = writingTabs[(index + (event.key === 'ArrowRight' ? 1 : -1) + writingTabs.length) % writingTabs.length];
-      selectWritingTab(next);
-      next.focus();
-    });
-  });
-
   function showContent(next) {
     if (!panels[next]) return;
     if (switchingContent) { queuedView = next; return; }

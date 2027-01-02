@@ -279,19 +279,6 @@ h1 {
 .model-project-preview img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
 .model-project-preview:hover img { transform: scale(1.025); }
 @media (max-width: 720px) { .model-project-preview { margin-top: 30px; } }
-@font-face { font-family: 'Long Cang'; src: url('字体/LongCang-Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
-.work-writing-book { position: relative; width: min(1100px, calc(100% - 190px)); margin: 52px auto 0; color: #5e4a3c; }
-.work-writing-book-image { position: relative; z-index: 2; display: block; width: 100%; height: auto; filter: drop-shadow(0 20px 18px rgba(87, 66, 43, .16)); pointer-events: none; }
-.work-writing-spread { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
-.work-notebook-category { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; height: 100%; }
-.work-writing-page { min-width: 0; padding: 13% 15% 8%; text-align: left; }
-.work-writing-page h2 { margin: 0; color: #59493d; font: 400 clamp(27px, 3vw, 42px)/1.3 'Long Cang', 'Songti SC', serif; letter-spacing: .04em; }
-.work-notebook-tabs { position: absolute; z-index: 1; top: 25%; left: -94px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-.work-notebook-tab { width: 155px; height: 66px; padding: 0 52px 0 4px; border: 0; background: url('写作素材/纸质标签.png') center / 100% 100% no-repeat; color: #786b5f; cursor: pointer; font: 400 28px/1 'Long Cang', 'Songti SC', serif; filter: drop-shadow(0 3px 3px rgba(86, 66, 44, .12)); transition: transform .3s ease, color .3s ease, filter .3s ease; }
-.work-notebook-tab[aria-selected="true"] { transform: translateX(-9px) rotate(-1deg); color: #5a3b2c; filter: drop-shadow(0 6px 6px rgba(86, 66, 44, .2)); }
-.work-notebook-tab:focus-visible { outline: 2px solid #8f6145; outline-offset: 3px; }
-.work-notebook-category[hidden] { display: none; }
-@media (max-width: 760px) { .work-writing-book { width: calc(100% - 78px); margin: 42px 0 0 70px; } .work-notebook-tabs { top: 22%; left: -46px; gap: 3px; } .work-notebook-tab { width: 79px; height: 37px; padding: 0 23px 0 0; font-size: 17px; } .work-notebook-tab[aria-selected="true"] { transform: translateX(-4px) rotate(-1deg); } .work-writing-page h2 { font-size: 21px; } }
 .work-cat-link { display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 166px; height: 36px; margin-top: 32px; padding: 8px 18px; border: 0; border-radius: 200px; background: #ec4444; color: #fff; font: 400 15px/20px 'Songti SC', 'STSong', 'SimSun', serif; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
 .work-cat-link:hover { background: #d83a3a; transform: translateY(-2px); }
 .work-cat-link:focus-visible { outline: 2px solid #b93238; outline-offset: 4px; }
