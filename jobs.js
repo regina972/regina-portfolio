@@ -6,6 +6,20 @@
   const tabs = [...document.querySelectorAll('.train-stop')];
   const panels = [...document.querySelectorAll('.experience-card[role="tabpanel"]')];
   if (!stage || !train || tabs.length !== 4 || panels.length !== tabs.length) return;
+  const vehicleImage = train.querySelector('img');
+  const vehicleSources = ['vehicle-dewu-clean.png', '小火车-透明.png', 'vehicle-didi-clean.png', 'vehicle-tencent-windows.png'];
+  let vehicleIndex = -1;
+  vehicleSources.forEach(source => { const image = new Image(); image.src = source; });
+  function setVehicle(index) {
+    if (index === vehicleIndex) return;
+    vehicleIndex = index;
+    train.dataset.vehicle = ['dewu', 'aliyun', 'didi', 'tencent'][index];
+    train.classList.toggle('is-toy', index !== 1);
+    stage.classList.toggle('is-train-vehicle', index === 1);
+    vehicleImage.src = vehicleSources[index];
+    train.setAttribute('aria-label', `点击${index === 1 ? '小火车' : '小车'}前往下一站，或拖动选择站点`);
+  }
+  setVehicle(0);
 
   const wheelSpecs = [
     [9.9, 91, 3.5], [16.5, 91, 3.5],
@@ -130,6 +144,7 @@
     if (index < 0 || index >= tabs.length) return;
     if (!initial && (index === active && !motion && Math.abs(currentX - positionFor(index)) < 1 || motion?.index === index)) return;
     destination = index;
+    setVehicle(index);
     stopMotion();
     const to = positionFor(index);
     const distance = Math.abs(to - currentX);
@@ -173,6 +188,7 @@
       stage.classList.add('is-moving');
     }
     placeTrain(clamp(pointer.originX + delta, 0, positionFor(tabs.length - 1)));
+    setVehicle(nearestStop());
   });
 
   function releaseTrain(event) {
@@ -222,7 +238,7 @@
 
   panels.forEach(panel => { panel.hidden = true; });
   placeTrain(-train.offsetWidth, false);
-  const trainImage = train.querySelector('img');
+  const trainImage = vehicleImage;
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => goTo(0, true)));
   if (trainImage.complete) start();
   else {

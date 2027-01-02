@@ -21,12 +21,13 @@
 
 .work-puzzle-hanger.is-dragging { transition: none; }
 .work-puzzle-hanger.is-fallen { transition: none; }
+.work-puzzle-hanger.is-floating { opacity: 0; pointer-events: none; }
 .work-puzzle-hanger.is-detached::before,
 .work-puzzle-hanger.is-fallen::before,
 .work-puzzle-hanger.is-returning::before,
 .work-puzzle-hanger.is-solved::before { opacity: 0; }
 .work-puzzle-hanger.is-solved { opacity: 0; pointer-events: none; }
-.work-hanging-camera.is-cat-content .work-puzzle-hanger { opacity: 0; pointer-events: none; }
+.work-hanging-camera:not(.is-photo-content) .work-puzzle-hanger { opacity: 0; pointer-events: none; }
 
 .work-puzzle-piece {
   position: absolute;
@@ -97,12 +98,7 @@
   height: 850px;
   margin-top: 18px;
 }
-.work-puzzle-stage.is-gallery {
-  left: 50%;
-  width: min(1500px, calc(100vw - 32px));
-  height: var(--gallery-stage-height, 772px);
-  transform: translateX(-50%);
-}
+.work-puzzle-stage.is-album { height: clamp(330px, calc(56.25vw + 120px), 970px); }
 
 .work-puzzle-board {
   position: absolute;
@@ -142,38 +138,55 @@
 .work-scatter-piece:focus-visible { outline: 2px dashed #9a4f83; outline-offset: 3px; }
 .work-scatter-piece canvas { display: block; width: 100%; height: 100%; }
 
-.work-photo-carousel {
-  position: absolute;
-  inset: 0;
-  touch-action: pan-y;
-}
-.work-photo-carousel[hidden], .work-puzzle-board[hidden] { display: none; }
-.work-photo-cards { position: absolute; inset: 0; }
-.work-photo-card {
-  position: absolute;
-  top: var(--gallery-center-y, 424px);
-  left: 50%;
-  z-index: var(--card-layer, 1);
-  box-sizing: border-box;
-  width: var(--gallery-card-width, 776px);
-  aspect-ratio: 776 / 536;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: #fff;
-  box-shadow: 0 18px 42px rgba(30, 24, 31, .16);
-  cursor: pointer;
-  transform: translate(-50%, -50%) translateX(var(--card-x, 0px)) scale(var(--card-scale, 1));
-  transition: transform .68s cubic-bezier(.22, 1, .36, 1), opacity .9s ease, box-shadow .68s ease;
-  will-change: transform;
-}
-.work-photo-card img { position: absolute; inset: var(--gallery-inset, 28px); display: block; width: calc(100% - var(--gallery-inset, 28px) - var(--gallery-inset, 28px)); height: calc(100% - var(--gallery-inset, 28px) - var(--gallery-inset, 28px)); object-fit: contain; }
-.work-photo-card::after { content: ''; position: absolute; inset: var(--gallery-inset, 28px); background: #fff; opacity: var(--card-veil, 0); pointer-events: none; }
-.work-photo-card:not([data-distance="0"]):not([data-distance="1"]) { opacity: 0; pointer-events: none; }
-.work-photo-carousel.is-entering .work-photo-card { opacity: 0; }
-.work-photo-card.is-wrapping { opacity: 0; transition: none; }
-.work-photo-card[data-distance="0"] { cursor: default; }
-.work-photo-card:focus-visible { outline: 3px solid #a64045; outline-offset: 4px; }
+.work-photo-album { position: absolute; top: 0; left: 50%; width: min(1500px, calc(100vw - 32px)); transform: translateX(calc(-50% + clamp(22px, 7vw, 120px))); touch-action: pan-y; transition: opacity .9s ease, transform .9s ease; }
+.work-photo-album[hidden], .work-album-video[hidden], .work-puzzle-board[hidden], .work-album-cover[hidden], .work-album-library[hidden] { display: none; }
+.work-photo-album.is-entering { opacity: 0; transform: translateX(calc(-50% + clamp(22px, 7vw, 120px))) translateY(20px); }
+.work-album-reader { position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 48px; overflow: hidden; outline: none; perspective: 1700px; perspective-origin: 42% 50%; background: #fbfaf7; }
+.work-album-reader:focus-visible, .work-album-tap-zone:focus-visible { outline: 3px solid #a64045; outline-offset: -5px; }
+.work-album-video { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; filter: brightness(1.06) contrast(1.03); }
+.work-album-reader.is-cover-closing .work-album-video { opacity: 0; transition: opacity .3s ease; }
+.work-album-reader::after { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: .22; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E") repeat; }
+.work-album-page { position: absolute; z-index: 2; left: 10.6%; top: 4.7%; width: 77.1%; height: 90.4%; background: #fff; border: 1px solid #e8e8e8; box-shadow: 7px 11px 22px rgba(40, 40, 40, .08); transform-style: preserve-3d; }
+.work-album-photo { position: absolute; left: 4.2%; top: 5.9%; width: 91.6%; height: 88.2%; object-fit: contain; }
+.work-album-turnsheet { position: absolute; z-index: 2; inset: 0; opacity: 0; transform-style: preserve-3d; pointer-events: none; }
+.work-album-turnsheet.is-turning { opacity: 1; }
+.work-album-turnsheet > img[hidden] { display: none; }
+.work-album-sheet-strip { position: absolute; top: 0; left: 0; height: 100%; transform-origin: left center; transform-style: preserve-3d; will-change: transform; }
+.work-album-sheet-front, .work-album-sheet-back { position: absolute; inset: 0; overflow: hidden; background: #fff; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.work-album-sheet-front img { position: absolute; display: block; max-width: none; object-fit: contain; }
+.work-album-sheet-front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 42%, rgba(0, 0, 0, .08)); opacity: var(--page-fold-shadow, 0); pointer-events: none; }
+.work-album-sheet-back { transform: rotateY(180deg); background: linear-gradient(90deg, #e7e7e7, #fff 18%, #f8f8f8 85%, #e9e9e9); box-shadow: 0 0 16px rgba(0, 0, 0, .11); }
+.work-album-tap-zone { position: absolute; z-index: 3; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.work-album-tap-zone.is-next { right: 0; }
+.work-album-prev-margin { position: absolute; z-index: 6; left: 0; top: 4.7%; width: 10.6%; height: 90.4%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.work-album-prev-margin:hover { background: linear-gradient(90deg, rgba(27, 68, 52, .035), transparent); }
+.work-album-cover { position: absolute; z-index: 5; left: 10.6%; top: 4.7%; width: 77.1%; height: 90.4%; transform-origin: left center; transform-style: preserve-3d; pointer-events: none; }
+.work-album-book-art { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background-color: transparent; background-size: 142.7% auto; background-position: 27.6% 50%; background-repeat: no-repeat; }
+.work-album-book-art.is-green { background-image: url('album-cover-yuse.png'); }
+.work-album-book-art.is-blue { background-image: url('album-cover-shuicheng.png'); }
+.work-album-book-art .work-album-cover-window, .work-album-book-art .work-album-cover-title { display: none; }
+.work-album-cover-window { position: absolute; left: 28%; top: 16%; width: 44%; height: 45%; display: block; object-fit: cover; border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 2px 9px rgba(0, 0, 0, .22); }
+.work-album-cover-title { position: absolute; left: 0; right: 0; top: 70%; color: #eee9dc; font: 52px/1.25 'Songti SC', 'STSong', 'SimSun', serif; letter-spacing: .18em; text-align: center; text-indent: .18em; text-shadow: 0 1px 2px rgba(0, 0, 0, .18); }
+.work-album-book-art.is-blue .work-album-cover-title { color: #e7edf6; }
+.work-album-cover-front, .work-album-cover-inside { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 2px 7px 7px 2px; }
+.work-album-cover-front { border: 0; filter: drop-shadow(8px 11px 13px rgba(35, 35, 35, .18)); }
+.work-album-cover-inside { transform: rotateY(180deg); background: #f8f7f2; border: 1px solid #deddd7; box-shadow: -5px 7px 22px rgba(30, 35, 30, .12); }
+.work-album-library { --album-card-width: min(360px, 67vw); position: absolute; top: 0; left: 50%; width: 100vw; height: 100%; transform: translateX(-50%); overflow: hidden; }
+.work-album-library::after { content: ''; position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: clamp(100px, 16vw, 260px); background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .95) 82%, #fff); pointer-events: none; }
+.work-album-library-track { display: flex; align-items: center; gap: clamp(36px, 6vw, 90px); width: 100%; height: 100%; padding-inline: calc((100vw - var(--album-card-width)) / 2); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.work-album-library-track::-webkit-scrollbar { display: none; }
+.work-album-library-item { flex: 0 0 var(--album-card-width); display: flex; flex-direction: column; align-items: center; gap: 30px; scroll-snap-align: center; }
+.work-album-library-book { position: relative; display: block; width: 100%; aspect-ratio: 740 / 489; padding: 0; border: 0; background: transparent; cursor: pointer; transition: transform .35s ease, filter .35s ease; filter: drop-shadow(8px 14px 13px rgba(25, 35, 30, .16)); }
+.work-album-library-book .work-album-cover-title { font-size: 22px; }
+.work-album-library-book:hover:not(:disabled) { transform: translateY(-7px); filter: drop-shadow(9px 18px 15px rgba(25, 35, 30, .2)); }
+.work-album-library-book:disabled { cursor: default; }
+.work-album-library-title { color: #929292; font: 23px/1.35 'Songti SC', 'STSong', 'SimSun', serif; letter-spacing: .18em; text-indent: .18em; }
+.work-album-library-book:focus-visible, .work-album-prev-margin:focus-visible { outline: 3px solid #316849; outline-offset: 4px; }
+.work-album-flight-cover { position: fixed; z-index: 999; display: block; pointer-events: none; filter: drop-shadow(9px 17px 15px rgba(13, 39, 29, .2)); transform-origin: top left; }
+.work-album-page.is-back-cover { background: transparent url('album-back-yuse.png') 27.6% 50% / 142.7% auto no-repeat; border: 0; box-shadow: none; filter: drop-shadow(5px 8px 10px rgba(30, 30, 30, .12)); }
+.work-album-page.is-back-cover[data-album="blue"] { background-image: url('album-back-shuicheng.png'); }
+.work-album-page.is-back-cover .work-album-photo { opacity: 0; }
+html, body { overflow-x: hidden; }
 
 .work-puzzle-footer {
   display: flex;
@@ -209,12 +222,15 @@
   .work-flower-meaning { font-size: 20px; }
   .work-music-toggle { position: static; margin-top: 18px; }
   .work-puzzle-stage { height: 1080px; }
-  .work-puzzle-stage.is-gallery { height: var(--gallery-stage-height, 680px); }
+  .work-puzzle-stage.is-album { height: clamp(365px, 80vw, 480px); }
   .work-puzzle-board { top: 400px; }
+  .work-photo-album { width: min(560px, calc(100vw - 16px)); transform: translateX(-50%); }
+  .work-photo-album.is-entering { transform: translateX(-50%) translateY(20px); }
+  .work-album-reader { margin-top: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-puzzle-hanger, .work-puzzle-board, .work-photo-card { transition: none; }
+  .work-puzzle-hanger { transition: none; }
   .work-scatter-piece.is-scattering { transition: none; }
   .work-puzzle-board.is-flashing canvas { animation: none; }
   .work-flower-typed::after { animation: none; }

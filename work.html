@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Work · Regina</title>
   <link rel="stylesheet" href="nav.css?v=3">
-  <link rel="stylesheet" href="page.css?v=33">
-  <link rel="stylesheet" href="puzzle.css?v=20">
+  <link rel="stylesheet" href="page.css?v=50">
+  <link rel="stylesheet" href="puzzle.css?v=38">
   <script src="nav.js" defer></script>
-  <script src="work.js?v=21" defer></script>
-  <script src="puzzle.js?v=19" defer></script>
+  <script src="work.js?v=31" defer></script>
+  <script src="puzzle.js?v=34" defer></script>
 </head>
 <body class="work-page-body">
   <nav class="site-nav" aria-label="主导航">
@@ -21,20 +21,20 @@
   </nav>
   <main class="work-empty" aria-label="作品集">
     <div class="work-hanging-viewport" tabindex="0" aria-label="悬挂作品，可左右滑动查看全部挂件">
-    <div class="work-hanging-camera">
+    <div class="work-hanging-camera is-photo-content">
       <svg class="work-cord" viewBox="0 0 1200 420" preserveAspectRatio="none" role="group" aria-label="可拖动的绳线与相机">
         <path class="work-cord-line" d="M -20 30 C 120 24 184 41 284 70 C 408 109 485 159 600 159 C 715 159 792 109 916 70 C 1016 41 1080 24 1220 30" />
         <path class="work-cord-hit" d="M -20 30 C 120 24 184 41 284 70 C 408 109 485 159 600 159 C 715 159 792 109 916 70 C 1016 41 1080 24 1220 30" />
-        <image class="work-camera-icon" href="悬挂相机-黑红.png" x="523" y="136" width="152" height="114" role="button" tabindex="0" aria-label="双击进入拍照页面；左右拖动沿线滑动，上下拖动拉扯绳线" />
+        <image class="work-camera-icon" href="悬挂相机-黑红.png" x="523" y="136" width="152" height="114" role="button" tabindex="0" aria-label="点击进入拍照绘画页面；拖动到中间切换摄影作品" />
       </svg>
-      <div class="work-cat-coin" role="button" tabindex="0" aria-label="拖动小猫金币到中间，切换下方内容"><img src="小猫金币.png" alt=""></div>
-      <div class="work-charm" data-charm="pen" role="button" tabindex="0" aria-label="拖动钢笔挂饰"><span class="work-charm-art"><img src="charm-pen.png" alt=""></span></div>
-      <div class="work-charm" data-charm="violin" role="button" tabindex="0" aria-label="拖动小提琴挂饰"><span class="work-charm-art"><img src="charm-violin.png" alt=""></span></div>
-      <div class="work-charm" data-charm="brush" role="button" tabindex="0" aria-label="拖动木柄挂刷"><span class="work-charm-art"><img src="charm-brush.png" alt=""></span></div>
-      <div class="work-charm" data-charm="notebook" role="button" tabindex="0" aria-label="拖动迷你笔记本挂件"><span class="work-charm-art"><img src="charm-notebook.png" alt=""></span></div>
-      <div class="work-charm" data-charm="paintbrush" role="button" tabindex="0" aria-label="拖动画笔吊坠"><span class="work-charm-art"><img src="charm-paintbrush.png" alt=""></span></div>
+      <div class="work-cat-coin" role="button" tabindex="0" aria-label="拖动小猫金币到中间，切换小猫内容"><img src="小猫金币.png" alt=""></div>
+      <div class="work-charm" data-charm="pen" role="button" tabindex="0" aria-label="拖动钢笔挂饰到中间，切换钢笔页面"><span class="work-charm-art"><img src="charm-pen.png" alt=""></span></div>
+      <div class="work-charm" data-charm="violin" role="button" tabindex="0" aria-label="拖动小提琴挂饰到中间，切换小提琴页面"><span class="work-charm-art"><img src="charm-violin-clean.png" alt=""></span></div>
+      <div class="work-charm" data-charm="brush" role="button" tabindex="0" aria-label="拖动木柄挂刷到中间，切换挂刷页面"><span class="work-charm-art"><img src="charm-brush.png" alt=""></span></div>
+      <div class="work-charm" data-charm="notebook" role="button" tabindex="0" aria-label="拖动迷你笔记本到中间，切换笔记本页面"><span class="work-charm-art"><img src="charm-notebook.png" alt=""></span></div>
+      <div class="work-charm" data-charm="paintbrush" role="button" tabindex="0" aria-label="拖动画笔吊坠到中间，切换画笔页面"><span class="work-charm-art"><img src="charm-paintbrush.png" alt=""></span></div>
       <div class="work-puzzle-hanger" id="work-puzzle-hanger">
-        <button class="work-puzzle-piece" id="work-puzzle-piece" type="button" aria-label="拖动拼图到照片缺口">
+        <button class="work-puzzle-piece" id="work-puzzle-piece" type="button" aria-label="点击让拼图块飘入照片缺口，或拖动拼图块">
           <canvas id="work-puzzle-piece-canvas" width="176" height="176" aria-hidden="true"></canvas>
         </button>
       </div>
@@ -47,14 +47,89 @@
       <div class="work-puzzle-stage" id="work-puzzle-stage">
         <div class="work-puzzle-board" id="work-puzzle-board"><canvas id="work-puzzle-canvas" width="776" height="536" role="img" aria-label="紫色鸢尾花照片的拼图，右上方缺少一块"></canvas></div>
         <div class="work-puzzle-scatter" id="work-puzzle-scatter"></div>
-        <div class="work-photo-carousel" id="work-photo-carousel" aria-label="摄影作品切换：点击旁边的照片或左右滑动" hidden>
-          <div class="work-photo-cards" id="work-photo-cards"></div>
+        <div class="work-photo-album" id="work-photo-album" aria-label="摄影作品相册" hidden>
+          <div class="work-album-reader" id="work-album-reader" role="region" aria-label="摄影作品翻页相册" tabindex="0">
+            <video class="work-album-video" id="work-album-motion" src="album-zoom-turn.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+            <video class="work-album-video" id="work-album-back-motion" src="album-turn-back.mp4" muted playsinline preload="auto" aria-hidden="true" hidden></video>
+            <div class="work-album-page" id="work-album-page">
+              <img class="work-album-photo" id="work-album-photo" src="摄影作品/鸢尾花.jpg" alt="鸢尾花">
+              <div class="work-album-turnsheet" id="work-album-turnsheet" aria-hidden="true"><img src="摄影作品/鸢尾花.jpg" id="work-album-turn-photo" alt="" hidden></div>
+              <button class="work-album-tap-zone is-next" id="work-album-next" type="button" aria-label="下一页"></button>
+            </div>
+            <div class="work-album-cover" id="work-album-cover" aria-hidden="true" hidden>
+              <div class="work-album-cover-front work-album-book-art is-green"><img class="work-album-cover-window" src="摄影作品/鸢尾花.jpg" alt=""><span class="work-album-cover-title">郁色</span></div>
+              <div class="work-album-cover-inside"></div>
+            </div>
+            <button class="work-album-prev-margin" id="work-album-prev" type="button" aria-label="上一页；在第一页合上相册"></button>
+          </div>
+        </div>
+        <div class="work-album-library" id="work-album-library" aria-label="选择相册" hidden>
+          <div class="work-album-library-track" aria-label="相册封面列表">
+            <div class="work-album-library-item">
+              <button class="work-album-library-book" id="work-album-library-current" type="button" aria-label="打开《郁色》相册">
+                <span class="work-album-book-art is-green"><img class="work-album-cover-window" src="摄影作品/鸢尾花.jpg" alt=""><span class="work-album-cover-title">郁色</span></span>
+              </button>
+              <span class="work-album-library-title">郁色</span>
+            </div>
+            <div class="work-album-library-item">
+              <button class="work-album-library-book" id="work-album-library-blue" type="button" aria-label="打开《水城》相册">
+                <span class="work-album-book-art is-blue"><img class="work-album-cover-window" src="摄影作品/水城/海边建筑与云.jpg" alt=""><span class="work-album-cover-title">水城</span></span>
+              </button>
+              <span class="work-album-library-title">水城</span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="work-puzzle-footer"><span class="work-puzzle-status" id="work-puzzle-status" role="status" aria-live="polite">拖动碎片到空缺处。</span><button id="work-puzzle-reset" type="button" hidden>打散重拼</button></div>
     </section>
     <section class="work-cat-panel" id="work-cat-panel" aria-label="关于小猫" hidden>
+      <div class="work-charm-heading"><span>CAT / 07</span><h1>猫咪</h1><p>仰起的头和太阳的味道</p></div>
       <a class="work-cat-link" href="https://www.xiaohongshu.com/user/profile/616d06f1000000001f03c062" target="_blank" rel="noopener noreferrer">SEE SOMETHING</a>
+    </section>
+    <section class="work-charm-panel" data-panel="pen" aria-label="书法" hidden><div class="work-charm-heading"><span>CALLIGRAPHY / 02</span><h1>书法</h1><p>字与字之间，也有自己的形状和节奏。</p></div></section>
+    <section class="work-charm-panel" data-panel="violin" aria-label="音乐" hidden><div class="work-charm-heading"><span>MUSIC / 03</span><h1>音乐</h1><p>把听见的和想象的，慢慢写成声音。</p></div></section>
+    <section class="work-charm-panel" data-panel="brush" aria-label="建模" hidden>
+      <div class="work-charm-heading"><span>3D MODELING / 04</span><h1>建模</h1><p>从轮廓开始，给想法一个可以触摸的形状。</p></div>
+      <a class="model-project-preview" href="anything-1.html" aria-label="打开拼图积木互动页面"><img src="建模作品/木质拼贴方块/拼图积木展示.png" alt="拼图积木：十六个木质方块组成一幅画，旁边展示方块的不同转向" loading="lazy"></a>
+    </section>
+    <section class="work-charm-panel" data-panel="notebook" aria-label="写作" hidden>
+      <div class="work-charm-heading"><span>WRITING / 05</span><h1>写作</h1><p>混沌中笔尖流出的长河</p></div>
+      <div class="work-writing-book">
+        <div class="work-notebook-tabs" role="tablist" aria-label="写作分类">
+          <button class="work-notebook-tab" id="work-writing-fiction-tab" type="button" role="tab" aria-selected="true" aria-controls="work-writing-fiction">小说</button>
+          <button class="work-notebook-tab" id="work-writing-essays-tab" type="button" role="tab" aria-selected="false" aria-controls="work-writing-essays" tabindex="-1">文章</button>
+        </div>
+        <img class="work-writing-book-image" src="写作素材/展开书页.png" alt="" aria-hidden="true" loading="lazy">
+        <div class="work-writing-spread">
+          <div class="work-notebook-category" id="work-writing-fiction" role="tabpanel" aria-labelledby="work-writing-fiction-tab">
+            <div class="work-writing-page"><h2>小说</h2></div><div class="work-writing-page" aria-hidden="true"></div>
+          </div>
+          <div class="work-notebook-category" id="work-writing-essays" role="tabpanel" aria-labelledby="work-writing-essays-tab" hidden>
+            <div class="work-writing-page"><h2>文章</h2></div><div class="work-writing-page" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="work-charm-panel" data-panel="paintbrush" aria-label="绘画" hidden>
+      <div class="work-charm-heading"><span>PAINTING / 06</span><h1>绘画</h1><p>抹开含糊的雾气，展露整套森林</p></div>
+      <div class="work-painting-gallery" aria-label="绘画作品">
+        <img src="绘画作品/作品-9.png" alt="红白色拼贴风格的细线绘画" loading="lazy">
+        <img src="绘画作品/作品-10.png" alt="蓝白色拼贴风格的细线绘画" loading="lazy">
+        <img src="绘画作品/作品-11.png?v=2" alt="完整版人物线稿" loading="lazy">
+      </div>
+      <div class="work-painting-gallery-extra" aria-label="更多绘画作品">
+        <img src="绘画作品/鸟与青蛙.png" alt="鸟与青蛙的黑白线稿" loading="lazy">
+        <button class="work-painting-colorize" type="button" aria-label="让蛙蛙线稿缓慢变成彩稿" aria-pressed="false" title="点击显色">
+          <img class="work-painting-monochrome" src="绘画作品/蛙蛙-线稿.png?v=2" alt="蛙蛙角色线稿" loading="lazy">
+          <img class="work-painting-color" src="绘画作品/蛙蛙-彩稿.png?v=2" alt="" aria-hidden="true" loading="lazy">
+        </button>
+        <img src="绘画作品/作品-13.png" alt="蓝色夜空下的彩色幻想插画" loading="lazy">
+        <img src="绘画作品/作品-14.png" alt="圣诞主题角色线稿" loading="lazy">
+        <img src="绘画作品/作品-15.png" alt="室内人物角色线稿" loading="lazy">
+        <img src="绘画作品/作品-17.png" alt="花鸟主题细线绘画" loading="lazy">
+        <img src="绘画作品/作品-18.png" alt="城市街景与扑克牌人物线稿" loading="lazy">
+        <img src="绘画作品/作品-16.png" alt="灰色调角色设定插画" loading="lazy">
+      </div>
     </section>
   </main>
 </body>

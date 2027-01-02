@@ -330,62 +330,108 @@
       cursor: pointer;
     }
     .frame-113480:focus-visible { outline: 24px solid #4d87df; outline-offset: 20px; }
-    .portrait-chat {
+    .portrait-prompt {
       position: absolute;
       z-index: 100;
-      top: 410px;
-      left: 3500px;
-      width: 2750px;
-      min-height: 940px;
-      padding: 95px 120px 105px;
-      border: 9px solid #202236;
-      border-radius: 110px;
-      background: rgba(255, 255, 255, .98);
-      box-shadow: 0 40px 120px rgba(22, 20, 35, .23);
+      left: 5080px;
+      top: 1160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1700px;
+      height: 610px;
+      padding: 0 95px 70px;
+      border: 0;
+      background: transparent;
+      color: var(--prompt-color, #3bad2c);
+      font: 130px/1.45 'Songti SC', 'STSong', 'SimSun', serif;
+      text-align: center;
+      white-space: pre-line;
+      text-decoration: underline;
+      text-underline-offset: 18px;
+      cursor: default;
+      animation: portrait-prompt-appear .55s ease both;
+    }
+    .portrait-prompt[hidden] { display: none; }
+    .portrait-prompt.is-invitation { cursor: pointer; }
+    .portrait-prompt-shape {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      height: 700px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .portrait-prompt-shape path { fill: rgba(255, 255, 255, .82); stroke: currentColor; stroke-width: 5; }
+    .portrait-prompt-text { position: relative; z-index: 1; display: block; }
+    .portrait-prompt:focus-visible { outline: 5px solid currentColor; outline-offset: 12px; }
+    .portrait-chat button:focus-visible { outline: 5px solid #999; outline-offset: 8px; }
+    @keyframes portrait-prompt-appear { from { opacity: 0; transform: translateY(42px) scale(.94); } to { opacity: 1; transform: none; } }
+    .portrait-chat {
+      position: absolute;
+      z-index: 101;
+      left: 4040px;
+      top: 3130px;
+      width: 2140px;
       color: #251e2c;
       font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+      animation: portrait-prompt-appear .45s ease both;
     }
-    .portrait-chat[hidden] { display: none; }
-    .portrait-chat::after {
-      content: '';
-      position: absolute;
-      bottom: -58px;
-      left: 48%;
-      width: 105px;
-      height: 105px;
-      border-right: 9px solid #202236;
-      border-bottom: 9px solid #202236;
-      background: #fff;
-      transform: rotate(45deg);
+    .portrait-chat[hidden], .portrait-chat form[hidden], .portrait-chat-answer[hidden], .portrait-chat-error[hidden] { display: none; }
+    .portrait-chat form {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 330px;
+      padding: 0 50px 0 90px;
+      border: 5px solid #bcbcbc;
+      border-radius: 180px;
+      background: rgba(255, 255, 255, .91);
+      box-shadow: 0 18px 55px rgba(43, 40, 23, .09);
     }
-    .portrait-chat h2 { margin: 0 0 32px; font-size: 168px; font-weight: 400; }
-    .portrait-chat p { font-size: 100px; line-height: 1.45; }
-    .portrait-chat form { display: flex; align-items: flex-end; gap: 35px; margin-top: 48px; }
-    .portrait-chat form[hidden] { display: none; }
-    .portrait-chat textarea {
+    .portrait-chat form:focus-within { border-color: #999; box-shadow: 0 18px 55px rgba(43, 40, 23, .11); }
+    .portrait-chat input {
       flex: 1;
       min-width: 0;
-      height: 260px;
-      padding: 35px 45px;
-      border: 6px solid #d6d8e3;
-      border-radius: 38px;
-      resize: none;
-      font: 100px/1.4 'Songti SC', 'STSong', 'SimSun', serif;
+      height: 100%;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: #251e2c;
+      font: 122px 'Songti SC', 'STSong', 'SimSun', serif;
     }
+    .portrait-chat input::placeholder { color: #717171; opacity: 1; }
     .portrait-chat button { cursor: pointer; }
     .portrait-chat-send {
-      min-width: 300px;
-      height: 245px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 150px;
+      height: 150px;
       border: 0;
-      border-radius: 40px;
-      background: #3768d1;
-      color: #fff;
-      font: 115px 'Songti SC', 'STSong', 'SimSun', serif;
+      background: transparent;
+      color: #969696;
     }
+    .portrait-chat-send svg { width: 88px; height: 88px; fill: currentColor; }
+    .portrait-chat-send:hover { color: #686868; }
     .portrait-chat-send:disabled { opacity: .55; cursor: wait; }
-    .portrait-chat-close { position: absolute; top: 65px; right: 85px; border: 0; background: none; color: #251e2c; font: 170px/1 sans-serif; }
-    .portrait-chat-answer { margin-top: 55px; max-height: 380px; overflow: auto; white-space: pre-wrap; }
-    .portrait-chat-error { margin-top: 30px; color: #b03939; }
+    .portrait-chat-answer, .portrait-chat-error {
+      position: absolute;
+      bottom: 440px;
+      width: 100%;
+      max-height: 1050px;
+      overflow: auto;
+      padding: 65px 85px;
+      border: 5px solid #bcbcbc;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .93);
+      box-shadow: 0 25px 75px rgba(43, 40, 23, .15);
+      font-size: 105px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .portrait-chat-error { color: #b03939; }
+    @media (prefers-reduced-motion: reduce) { .portrait-prompt, .portrait-chat { animation: none; } }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     /* Cycle video + hover video – underneath the static curtain */
@@ -624,7 +670,7 @@
     </div>
 
     <!-- ═══ CENTRE: PORTRAIT + NAME (Frame 113480 → Rectangle 48003) ═══ -->
-    <div class="frame-113480" role="button" tabindex="0" aria-label="点击 Regina，问她一个问题" aria-controls="portrait-chat" aria-expanded="false">
+    <div class="frame-113480" role="button" tabindex="0" aria-label="点击 Regina，看看她想说什么" aria-controls="portrait-prompt" aria-expanded="false">
       <!-- videos underneath the static curtain -->
       <video class="portrait-video" muted playsinline preload="auto">
         <source src="视频/自动.mp4" type="video/mp4">
@@ -639,17 +685,18 @@
       </video>
       <div class="rect-48020"></div>
     </div>
-    <section class="portrait-chat" id="portrait-chat" aria-label="向 Regina 提问" hidden>
-      <button class="portrait-chat-close" type="button" aria-label="关闭对话框">×</button>
-      <h2>嗨，想聊什么？</h2>
-      <p>可以问我一个问题。</p>
+    <button class="portrait-prompt" id="portrait-prompt" type="button" aria-controls="portrait-chat" aria-expanded="false" hidden>
+      <svg class="portrait-prompt-shape" viewBox="0 0 1700 700" preserveAspectRatio="none" aria-hidden="true"><path d="M 240 8 H 1460 C 1590 8 1692 110 1692 240 V 370 C 1692 498 1590 602 1460 602 H 380 L 280 692 L 190 602 C 88 580 8 483 8 370 V 240 C 8 110 110 8 240 8 Z"/></svg>
+      <span class="portrait-prompt-text"></span>
+    </button>
+    <section class="portrait-chat" id="portrait-chat" aria-label="向 Regina 提问" tabindex="-1" hidden>
       <form id="portrait-chat-form">
         <label class="visually-hidden" for="portrait-chat-question">你的问题</label>
-        <textarea id="portrait-chat-question" maxlength="240" placeholder="在这里问我…" required></textarea>
-        <button class="portrait-chat-send" type="submit">发送</button>
+        <input id="portrait-chat-question" maxlength="240" placeholder="输入你想说的" required>
+        <button class="portrait-chat-send" type="submit" aria-label="发送问题"><svg viewBox="0 0 1024 1024" aria-hidden="true"><path d="M871.04 89.770667L120.064 380.16a51.2 51.2 0 0 0-1.792 94.762667l303.36 130.56 131.072 303.957333a51.2 51.2 0 0 0 94.805333-1.877333l289.792-751.573334a51.2 51.2 0 0 0-66.261333-66.133333z m-41.130667 107.392l-231.978666 601.642666-97.962667-227.114666-3.584-7.338667a85.333333 85.333333 0 0 0-41.045333-37.248l-226.56-97.536 601.173333-232.405333z"/></svg></button>
       </form>
       <p class="portrait-chat-error" role="alert" hidden></p>
-      <p class="portrait-chat-answer" aria-live="polite" hidden></p>
+      <p class="portrait-chat-answer" aria-live="polite" tabindex="-1" hidden></p>
     </section>
     <div class="name-glow-text">regina</div>
     <div class="name-text">regina</div>
@@ -933,6 +980,6 @@
   <script src="bird.js?v=6" defer></script>
   <script src="star.js?v=1" defer></script>
   <script src="nav.js" defer></script>
-  <script src="homepage-chat.js" defer></script>
+  <script src="homepage-chat.js?v=6" defer></script>
 </body>
 </html>
